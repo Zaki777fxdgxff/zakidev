@@ -1864,6 +1864,7 @@
         <div class="profile-field"><label>الإعجابات (لايك)</label><input type="number" id="fakeLikesInput" min="0" step="1" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
         <div class="profile-field"><label>التعليقات</label><input type="number" id="fakeCommentsInput" min="0" step="1" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
         <div class="profile-field"><label>المشاركات</label><input type="number" id="fakeSharesInput" min="0" step="1" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
+        <div class="profile-field"><label data-zx-t="إعادة النشر|Reposts">إعادة النشر</label><input type="number" id="fakeRepostsInput" min="0" step="1" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
         <div class="profile-field"><label>المشاهدات</label><input type="number" id="fakeViewsInput" min="0" step="1" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
         <div style="display:flex;gap:8px;margin-top:12px;">
             <button onclick="savePostFakeStats()" style="flex:1;padding:12px;border:none;border-radius:10px;background:var(--btn-bg);color:#fff;font-weight:bold;cursor:pointer;">حفظ</button>
@@ -2108,6 +2109,7 @@
                     <div><label style="font-size:12px;font-weight:bold;">لايكات</label><input type="number" id="adminFakeLikes" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
                     <div><label style="font-size:12px;font-weight:bold;">تعليقات</label><input type="number" id="adminFakeComments" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
                     <div><label style="font-size:12px;font-weight:bold;">مشاركات</label><input type="number" id="adminFakeShares" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
+                    <div><label style="font-size:12px;font-weight:bold;" data-zx-t="إعادة النشر|Reposts">إعادة النشر</label><input type="number" id="adminFakeReposts" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
                     <div><label style="font-size:12px;font-weight:bold;">مشاهدات</label><input type="number" id="adminFakeViews" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--tab-color);background:var(--content-bg);color:var(--text-color);"></div>
                 </div>
                 <button type="button" onclick="adminSavePostStats()" style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:var(--btn-bg);color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-save"></i> حفظ تفاعل المنشور</button>
@@ -2139,6 +2141,10 @@
             <div style="display:flex;gap:8px;margin-top:8px;">
                 <button type="button" onclick="adminSuspendUser()" style="flex:1;padding:10px;border:none;border-radius:10px;background:#f39c12;color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-pause"></i> تعليق</button>
                 <button type="button" onclick="adminUnsuspendUser()" style="flex:1;padding:10px;border:none;border-radius:10px;background:#28a745;color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-play"></i> فك التعليق</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+                <button type="button" onclick="adminBlockImages()" style="flex:1;padding:10px;border:none;border-radius:10px;background:#555;color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-eye-slash"></i> <span data-zx-t="حجب الوسائط|Block media">حجب الوسائط</span></button>
+                <button type="button" onclick="adminUnblockImages()" style="flex:1;padding:10px;border:none;border-radius:10px;background:#1d9bf0;color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-eye"></i> <span data-zx-t="إظهار الوسائط|Show media">إظهار الوسائط</span></button>
             </div>
             <button type="button" onclick="adminDeleteUserAccount()" style="width:100%;margin-top:8px;padding:10px;border:none;border-radius:10px;background:#e0245e;color:#fff;font-weight:bold;cursor:pointer;"><i class="fas fa-trash"></i> حذف الحساب نهائياً</button>
         </div>
@@ -2267,7 +2273,7 @@
     </a></div>
 
     <div><a href="#" onclick="switchTab('gamesPage');return false;">
-        <img id="games-icon" data-light="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_1_tn6kgm.png" data-dark="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_2_tknfkt.png" data-blue="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_2_tknfkt.png" data-active="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_2_tknfkt.png" src="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_1_tn6kgm.png" alt="Games">
+        <img id="games-icon" data-light="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_1_tn6kgm.png" data-dark="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_2_tknfkt.png" data-blue="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_2_tknfkt.png" data-active="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1796048985/20261130_162929_n1szhx.png" src="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1794737189/games_1_tn6kgm.png" alt="Games">
         <span class="footer-label">الألعاب</span>
     </a></div>
 
@@ -2738,6 +2744,8 @@ var DEFAULT_AVATAR = 'https://res.cloudinary.com/dtdnb4yp1/image/upload/v1738530
 /* بريدك: تصلك عليه البلاغات ووثائق أسماء الشركات (عبر FormSubmit بعد تفعيله) */
 var OWNER_EMAIL = 'zakidev.shop@gmail.com';
 /* شارة "توثيق المثليين": شكلية بدون أي صلاحيات */
+function zxLang() { var l = localStorage.getItem('lang') || 'ar', z = localStorage.getItem('zxLang'); return l === 'en' && /^(fr|de|es)$/.test(z || '') ? z : (l === 'en' ? 'en' : 'ar'); }
+function zxLocale() { return { fr: 'fr-FR', de: 'de-DE', es: 'es-ES' }[zxLang()] || 'en-US'; }
 var EXTRA_BADGE_URL = 'https://res.cloudinary.com/dtdnb4yp1/image/upload/v1796004807/Email-10_Intro_ujlnvb.png';
 function badgeSrc(type) {
     if (type === 'extra') return EXTRA_BADGE_URL;
@@ -2982,12 +2990,13 @@ function setTheme(theme) {
 }
 
 function updateThemeIcons() {
-    var theme = document.documentElement.getAttribute('data-theme') || 'light';
+    var clips = document.body.classList.contains('zx-clips-nav');
+    var theme = clips ? 'dark' : (document.documentElement.getAttribute('data-theme') || 'light');
     document.querySelectorAll('footer img[data-light]').forEach(function(img){
         if (img.id === 'account-icon' && localStorage.getItem('app_avatar_url')) return;
-        if (img.id === 'clips-icon' && document.body.classList.contains('zx-clips-nav')) { img.src = img.getAttribute('data-active'); return; }
-        var src = img.getAttribute('data-' + theme) || img.getAttribute('data-light');
-        if (src) img.src = src;
+        var on = img.id === 'clips-icon' ? clips : !!(img.parentElement && img.parentElement.classList.contains('footer-active'));
+        var src = (on && img.getAttribute('data-active')) || img.getAttribute('data-' + theme) || img.getAttribute('data-light');
+        if (src && img.getAttribute('src') !== src) img.src = src;
     });
 }
 
@@ -3674,6 +3683,7 @@ function setAvatar(url) {
                 acc.style.borderRadius = '';
                 acc.style.objectFit = '';
                 acc.style.border = '';
+                updateThemeIcons();
             }
         }
     }, 300);
@@ -3765,7 +3775,7 @@ function renderProfileView() {
     document.getElementById('pvBio').textContent = bio;
     document.getElementById('pvEmail').textContent = email;
     if (currentJoinedDate) {
-        try { document.getElementById('pvJoined').textContent = new Date(currentJoinedDate).toLocaleDateString(localStorage.getItem('lang') === 'en' ? 'en-US' : 'ar-EG-u-nu-latn'); }
+        try { document.getElementById('pvJoined').textContent = new Date(currentJoinedDate).toLocaleDateString(localStorage.getItem('lang') === 'en' ? zxLocale() : 'ar-EG-u-nu-latn'); }
         catch (e) { document.getElementById('pvJoined').textContent = currentJoinedDate; }
     }
     if (website) {
@@ -4019,7 +4029,7 @@ async function loadPublicPosts() {
             var mediaUrls = Array.isArray(p.data.mediaUrls) ? p.data.mediaUrls : (p.data.mediaUrl ? [p.data.mediaUrl] : []);
             mediaUrls = mediaUrls.filter(function(u){ return u && String(u).trim(); });
             var mediaHtml = '';
-            if (author.imagesBlocked === true && authorKey !== currentUserKey && currentBadgeType !== 'black') {
+            if (author.imagesBlocked === true && author.mediaBlock === true && authorKey !== currentUserKey && currentBadgeType !== 'black') {
                 mediaHtml = '<div style="padding:30px;text-align:center;background:var(--content-bg);opacity:0.6;"><i class="fas fa-ban" style="font-size:30px;margin-bottom:8px;"></i><p>الوسائط محجوبة من قِبل الإدارة</p></div>';
             } else if (typeof buildPostMediaHtml === 'function') {
                 mediaHtml = buildPostMediaHtml(p.data);
@@ -4029,7 +4039,7 @@ async function loadPublicPosts() {
                 mediaHtml = buildPostMediaHtml(Object.assign({}, p.data, { mediaType: 'image', mediaUrls: mediaUrls }));
             }
 
-            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn') : '';
+            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? zxLocale() : 'ar-EG-u-nu-latn') : '';
             var likes = Array.isArray(p.data.likes) ? p.data.likes : [];
             var dislikes = Array.isArray(p.data.dislikes) ? p.data.dislikes : [];
             var views = p.data.views || 0;
@@ -5281,7 +5291,7 @@ async function openPublicProfile(targetKey) {
 
     if (d.joined) {
         var lang = localStorage.getItem('lang') || 'ar';
-        try { document.getElementById('pubJoined').textContent = new Date(d.joined).toLocaleDateString(lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn'); }
+        try { document.getElementById('pubJoined').textContent = new Date(d.joined).toLocaleDateString(lang === 'en' ? zxLocale() : 'ar-EG-u-nu-latn'); }
         catch(e) { document.getElementById('pubJoined').textContent = d.joined; }
     }
 
@@ -5650,7 +5660,7 @@ async function openChatWith(partnerKey) {
                     bubble.className = 'chat-msg ' + (isMe ? 'me' : 'other');
                     var timeStr = '';
                     if (m.createdAt) {
-                        try { timeStr = new Date(m.createdAt).toLocaleTimeString(localStorage.getItem('lang') === 'en' ? 'en-US' : 'ar-EG-u-nu-latn', {hour:'2-digit', minute:'2-digit'}); } catch(e){}
+                        try { timeStr = new Date(m.createdAt).toLocaleTimeString(localStorage.getItem('lang') === 'en' ? zxLocale() : 'ar-EG-u-nu-latn', {hour:'2-digit', minute:'2-digit'}); } catch(e){}
                     }
                     bubble.innerHTML = escapeHtml(m.text || '') + (timeStr ? '<span class="msg-time">' + timeStr + '</span>' : '');
 
@@ -5985,6 +5995,7 @@ async function togglePinFromList(partnerKey, btnEl, itemEl) {
     } catch (e) { toast(e.message); }
 }
 
+function chatReads() { try { return JSON.parse(localStorage.getItem('zxRead_' + currentUserKey) || '{}'); } catch (e) { return {}; } }
 async function markChatAsRead(chatId) {
     try {
         var fb = await getFB();
@@ -5993,16 +6004,24 @@ async function markChatAsRead(chatId) {
             fb.where('to', '==', currentUserKey)
         );
         var snap = await fb.getDocs(q);
+        var jobs = [], last = '';
         snap.forEach(function(ds){
-            if (!ds.data().read) {
-                fb.setDoc(fb.doc(fb.db, 'chats', chatId, 'messages', ds.id), { read: true }, { merge: true });
-            }
+            var m = ds.data();
+            if (String(m.createdAt || '') > last) last = String(m.createdAt || '');
+            if (!m.read) jobs.push(fb.setDoc(fb.doc(fb.db, 'chats', chatId, 'messages', ds.id), { read: true }, { merge: true }));
         });
-    } catch (e) {}
+        // نحفظ آخر رسالة مقروءة على الجهاز أيضاً حتى تختفي النقطة فوراً
+        var reads = chatReads(); reads[chatId] = last;
+        try { localStorage.setItem('zxRead_' + currentUserKey, JSON.stringify(reads)); } catch (e) {}
+        await Promise.allSettled(jobs);
+    } catch (e) { console.warn(e); }
+    checkUnreadMessages();
 }
 
+var unreadRun = 0;
 async function checkUnreadMessages() {
     if (!currentUserKey) return;
+    var run = ++unreadRun;
     try {
         var fb = await getFB();
         var chatQ = fb.query(fb.collection(fb.db, 'chats'), fb.where('participants', 'array-contains', currentUserKey));
@@ -6010,16 +6029,22 @@ async function checkUnreadMessages() {
         var hasUnread = false;
         var promises = [];
         chatSnap.forEach(function(cds){
+            var c = cds.data() || {};
+            // دردشة محذوفة من قائمتي أو مفتوحة الآن: لا تُحسب
+            if ((c.hiddenFor || []).indexOf(currentUserKey) > -1) return;
+            if (currentPage === 'chatRoomPage' && currentChatPartner && (c.participants || []).indexOf(currentChatPartner) > -1) return;
             var q = fb.query(
                 fb.collection(fb.db, 'chats', cds.id, 'messages'),
                 fb.where('to', '==', currentUserKey),
                 fb.where('read', '==', false)
             );
             promises.push(fb.getDocs(q).then(function(mSnap){
-                if (mSnap.size > 0) hasUnread = true;
+                var seen = chatReads()[cds.id] || '';
+                mSnap.forEach(function(ds){ var m = ds.data(); if (m.from !== currentUserKey && (!seen || String(m.createdAt || '') > seen)) hasUnread = true; });
             }));
         });
         await Promise.all(promises);
+        if (run !== unreadRun) return;
         var dot = document.getElementById('chatDot');
         if (dot) dot.style.display = hasUnread ? 'block' : 'none';
     } catch (e) { console.warn(e); }
@@ -6225,7 +6250,7 @@ async function adminBlockImages() {
     try {
         var fb = await getFB();
         await fb.setDoc(fb.doc(fb.db, 'profiles', adminTargetKey), {
-            imagesBlocked: true, imagesBlockedBy: currentUserKey, imagesBlockedAt: new Date().toISOString()
+            imagesBlocked: true, mediaBlock: true, imagesBlockedBy: currentUserKey, imagesBlockedAt: new Date().toISOString()
         }, { merge: true });
         alert('تم حظر الصور');
     } catch (e) { alert(e.message); }
@@ -6235,7 +6260,7 @@ async function adminUnblockImages() {
     try {
         var fb = await getFB();
         await fb.setDoc(fb.doc(fb.db, 'profiles', adminTargetKey), {
-            imagesBlocked: false, imagesBlockedBy: null, imagesBlockedAt: null
+            imagesBlocked: false, mediaBlock: false, imagesBlockedBy: null, imagesBlockedAt: null
         }, { merge: true });
         alert('تم فك الحظر');
     } catch (e) { alert(e.message); }
@@ -6819,6 +6844,7 @@ function updateFooterActiveIndicator(pageId) {
         var activeImg = document.getElementById(activeId);
         if (activeImg && activeImg.parentElement) activeImg.parentElement.classList.add('footer-active');
     }
+    updateThemeIcons();
 }
 
 function updateFooterLabels() {
@@ -7178,7 +7204,7 @@ async function loadMyPosts() {
                 mediaHtml = '<div class="post-image-wrap" onclick="openImageViewer(' + JSON.stringify(mediaUrls).replace(/"/g,"'") + ',0)"><img src="' + mediaUrls[0] + '" alt=""></div>';
             }
 
-            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn') : '';
+            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? zxLocale() : 'ar-EG-u-nu-latn') : '';
             var likes = Array.isArray(p.data.likes) ? p.data.likes : [];
             var dislikes = Array.isArray(p.data.dislikes) ? p.data.dislikes : [];
             var views = p.data.views || 0;
@@ -7969,7 +7995,7 @@ async function loadUserPosts(userKey) {
                 commentsCount = cSnap.size;
             } catch (e) { commentsCount = 0; }
 
-            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn') : '';
+            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? zxLocale() : 'ar-EG-u-nu-latn') : '';
             var likes = Array.isArray(p.data.likes) ? p.data.likes : [];
             var dislikes = Array.isArray(p.data.dislikes) ? p.data.dislikes : [];
             var views = p.data.views || 0;
@@ -8060,7 +8086,7 @@ async function loadMyPosts() {
                 commentsCount = cSnap.size;
             } catch (e) { commentsCount = 0; }
 
-            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn') : '';
+            var dateStr = p.data.createdAt ? new Date(p.data.createdAt).toLocaleString(lang === 'en' ? zxLocale() : 'ar-EG-u-nu-latn') : '';
             var likes = Array.isArray(p.data.likes) ? p.data.likes : [];
             var dislikes = Array.isArray(p.data.dislikes) ? p.data.dislikes : [];
             var views = p.data.views || 0;
@@ -8224,7 +8250,7 @@ window.openChatWith = async function(partnerKey) {
                     bubble.className = 'chat-msg ' + (isMe ? 'me' : 'other');
                     var timeStr = '';
                     if (m.createdAt) {
-                        try { timeStr = new Date(m.createdAt).toLocaleTimeString(localStorage.getItem('lang') === 'en' ? 'en-US' : 'ar-EG-u-nu-latn', {hour:'2-digit', minute:'2-digit'}); } catch(e){}
+                        try { timeStr = new Date(m.createdAt).toLocaleTimeString(localStorage.getItem('lang') === 'en' ? zxLocale() : 'ar-EG-u-nu-latn', {hour:'2-digit', minute:'2-digit'}); } catch(e){}
                     }
                     bubble.innerHTML = escapeHtml(m.text || '') + (timeStr ? '<span class="msg-time">' + timeStr + '</span>' : '');
 
@@ -8580,7 +8606,7 @@ function getDisplayFollowCounts(d) {
     var bt = getBadgeTypeFromData(d);
     var showFollowers = realFollowers;
     var showFollowing = realFollowing;
-    if (bt === 'black') {
+    {
         if (typeof d.fakeFollowersCount === 'number' && d.fakeFollowersCount >= 0) showFollowers = d.fakeFollowersCount;
         if (typeof d.fakeFollowingCount === 'number' && d.fakeFollowingCount >= 0) showFollowing = d.fakeFollowingCount;
     }
@@ -8937,6 +8963,7 @@ async function openPostStatsEditor(postId) {
         document.getElementById('fakeLikesInput').value = (typeof d.fakeLikesCount === 'number') ? d.fakeLikesCount : st.realLikes;
         document.getElementById('fakeCommentsInput').value = (typeof d.fakeCommentsCount === 'number') ? d.fakeCommentsCount : st.realComments;
         document.getElementById('fakeSharesInput').value = (typeof d.fakeSharesCount === 'number') ? d.fakeSharesCount : st.realShares;
+        document.getElementById('fakeRepostsInput').value = (typeof d.fakeRepostsCount === 'number') ? d.fakeRepostsCount : (d.reposts || []).length;
         document.getElementById('fakeViewsInput').value = (typeof d.fakeViewsCount === 'number') ? d.fakeViewsCount : st.realViews;
         document.getElementById('postStatsModal').style.display = 'flex';
     } catch (e) { alert(e.message); }
@@ -8954,6 +8981,7 @@ async function savePostFakeStats() {
         fakeLikesCount: num('fakeLikesInput'),
         fakeCommentsCount: num('fakeCommentsInput'),
         fakeSharesCount: num('fakeSharesInput'),
+        fakeRepostsCount: num('fakeRepostsInput'),
         fakeViewsCount: num('fakeViewsInput')
     };
     try {
@@ -8977,6 +9005,7 @@ async function savePostFakeStats() {
         document.querySelectorAll('[id="comments-count-' + postId + '"]').forEach(function(el){ el.textContent = formatCountNum(payload.fakeCommentsCount); });
         document.querySelectorAll('[id="shares-count-' + postId + '"]').forEach(function(el){ el.textContent = formatCountNum(payload.fakeSharesCount); });
         document.querySelectorAll('[id="views-' + postId + '"]').forEach(function(el){ el.textContent = formatCountNum(payload.fakeViewsCount); });
+        if (window.zx && zx.posts[postId]) { Object.assign(zx.posts[postId], payload); document.querySelectorAll('.post-card[data-zx-id="' + postId + '"] .zx-rp .count').forEach(function(el){ el.textContent = formatCountNum(Math.max((zx.posts[postId].reposts || []).length, payload.fakeRepostsCount)); }); }
         toast('تم حفظ أرقام التفاعل');
         // إعادة تحميل المنشورات إن أمكن
         try { if (typeof loadPublicPosts === 'function') loadPublicPosts(); } catch(e){}
@@ -9409,6 +9438,7 @@ async function adminLoadStatsForTarget(d, key) {
                 document.getElementById('adminFakeLikes').value = (typeof p.data.fakeLikesCount === 'number') ? p.data.fakeLikesCount : (Array.isArray(p.data.likes)?p.data.likes.length:0);
                 document.getElementById('adminFakeComments').value = (typeof p.data.fakeCommentsCount === 'number') ? p.data.fakeCommentsCount : (p.data.commentsCount||0);
                 document.getElementById('adminFakeShares').value = (typeof p.data.fakeSharesCount === 'number') ? p.data.fakeSharesCount : (p.data.sharesCount||0);
+                document.getElementById('adminFakeReposts').value = (typeof p.data.fakeRepostsCount === 'number') ? p.data.fakeRepostsCount : (p.data.reposts || []).length;
                 document.getElementById('adminFakeViews').value = (typeof p.data.fakeViewsCount === 'number') ? p.data.fakeViewsCount : (p.data.views||0);
                 document.getElementById('adminPostStatsFields').style.display = 'block';
                 list.querySelectorAll('div').forEach(function(x){ x.style.borderColor = 'var(--border-color)'; });
@@ -9429,6 +9459,9 @@ window.adminSaveFakeFollows = async function() {
     if (isNaN(g) || g < 0) g = 0;
     try {
         var fb = await getFB();
+        adminTargetKey = (await adminResolveProfileKey(adminTargetKey)) || adminTargetKey;
+        if (!(await fb.getDoc(fb.doc(fb.db, 'profiles', adminTargetKey))).exists()) { alert('المستخدم غير موجود'); return; }
+        setTimeout(function(){ if (window.zx) zx.forget(adminTargetKey); }, 400);
         await fb.setDoc(fb.doc(fb.db, 'profiles', adminTargetKey), {
             fakeFollowersCount: f,
             fakeFollowingCount: g,
@@ -9453,6 +9486,7 @@ window.adminSavePostStats = async function() {
         fakeLikesCount: n('adminFakeLikes'),
         fakeCommentsCount: n('adminFakeComments'),
         fakeSharesCount: n('adminFakeShares'),
+        fakeRepostsCount: n('adminFakeReposts'),
         fakeViewsCount: n('adminFakeViews')
     };
     try {
@@ -9667,6 +9701,7 @@ window.adminFetchByPostLink = async function() {
         document.getElementById('adminFakeLikes').value = (typeof d.fakeLikesCount === 'number') ? d.fakeLikesCount : (Array.isArray(d.likes) ? d.likes.length : 0);
         document.getElementById('adminFakeComments').value = (typeof d.fakeCommentsCount === 'number') ? d.fakeCommentsCount : (d.commentsCount || 0);
         document.getElementById('adminFakeShares').value = (typeof d.fakeSharesCount === 'number') ? d.fakeSharesCount : (d.sharesCount || 0);
+        document.getElementById('adminFakeReposts').value = (typeof d.fakeRepostsCount === 'number') ? d.fakeRepostsCount : (d.reposts || []).length;
         document.getElementById('adminFakeViews').value = (typeof d.fakeViewsCount === 'number') ? d.fakeViewsCount : (d.views || 0);
         document.getElementById('adminPostStatsFields').style.display = 'block';
         // highlight in list if present
@@ -9688,6 +9723,7 @@ window.adminFetchByPostLink = async function() {
                 document.getElementById('adminFakeLikes').value = (typeof d.fakeLikesCount === 'number') ? d.fakeLikesCount : (Array.isArray(d.likes) ? d.likes.length : 0);
                 document.getElementById('adminFakeComments').value = (typeof d.fakeCommentsCount === 'number') ? d.fakeCommentsCount : (d.commentsCount || 0);
                 document.getElementById('adminFakeShares').value = (typeof d.fakeSharesCount === 'number') ? d.fakeSharesCount : (d.sharesCount || 0);
+                document.getElementById('adminFakeReposts').value = (typeof d.fakeRepostsCount === 'number') ? d.fakeRepostsCount : (d.reposts || []).length;
                 document.getElementById('adminFakeViews').value = (typeof d.fakeViewsCount === 'number') ? d.fakeViewsCount : (d.views || 0);
                 document.getElementById('adminPostStatsFields').style.display = 'block';
             }
@@ -10122,7 +10158,7 @@ body.on-community.menus-hidden { padding-top: 0 !important; padding-bottom: 0 !i
 
 <div id="communityGate">
   <!-- لتغيير الشعار ضع رابط صورتك في src -->
-  <img class="cg-logo" alt="Logo" src="https://res.cloudinary.com/dtdnb4yp1/image/upload/v1796078044/1796078011129_mjli0t.png">
+  <img class="cg-logo" alt="Logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23666' d='M50 8C25 8 8 24 8 45c0 12 6 22 15 29l-4 18 21-11c3 1 7 1 10 1 25 0 42-16 42-37S75 8 50 8z'/%3E%3Cpath d='M43 24h14v14h14v14H57v14H43V52H29V38h14z'/%3E%3C/svg%3E">
   <h2 id="cgTitle"></h2>
   <button type="button" id="cgGuest"></button>
   <p id="cgHave"></p>
@@ -10426,12 +10462,7 @@ window.linkifyMentions = function(text){
 };
 
 /* ---------- الترجمة: عربي ⇄ إنجليزي حسب لغة النص ---------- */
-window.zxTranslate = async function(text){
-  var ar = (text.match(/[ء-ي]/g) || []).length, la = (text.match(/[A-Za-z]/g) || []).length;
-  var to = ar > la ? 'en' : 'ar';
-  var r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + to + '&dt=t&q=' + encodeURIComponent(text));
-  var d = await r.json(); return d[0].map(function(x){ return x[0] || ''; }).join('');
-};
+window.zxTranslate = async function(text){ return (await zxTr(text)).out; };
 window.translatePost = async function(id, text, btn){
   var box = btn.closest('.post-card').querySelector('.post-caption-text, .post-caption'); if (!box) return;
   if (btn.zxOriginal) { box.innerHTML = btn.zxOriginal; btn.zxOriginal = null; btn.innerHTML = '<i class="fas fa-language"></i> ' + tx('ترجمة', 'Translate'); return; }
@@ -10445,11 +10476,12 @@ window.translatePost = async function(id, text, btn){
 var posts = {};
 async function getPost(id, fresh){
   if (fresh || !posts[id]) { var fb = await getFB(); var s = await fb.getDoc(fb.doc(fb.db, 'posts', id)); posts[id] = s.exists() ? s.data() : null; }
+  if (window.zxMarkSensitive) zxMarkSensitive(posts[id]);
   return posts[id];
 }
 async function allPosts(){
   var fb = await getFB(); var s = await fb.getDocs(fb.collection(fb.db, 'posts')); var out = [];
-  s.forEach(function(d){ posts[d.id] = d.data(); out.push({ id: d.id, data: d.data() }); });
+  s.forEach(function(d){ var p = d.data(); if (window.zxMarkSensitive) zxMarkSensitive(p); posts[d.id] = p; out.push({ id: d.id, data: p }); });
   // منشورات الحسابات الخاصة تظهر لمتابعيها المقبولين فقط
   if (window.zxCanSee) {
     var may = {}; await Promise.all(out.map(function(x){ var k = x.data.author; return may[k] || (may[k] = zxCanSee(k).then(function(v){ may[k] = v; }, function(){ may[k] = true; })); }));
@@ -10457,16 +10489,17 @@ async function allPosts(){
   }
   return out.sort(function(a, b){ return new Date(b.data.createdAt || 0) - new Date(a.data.createdAt || 0); });
 }
-function fmtDate(v){ return v ? new Date(v).toLocaleString(en() ? 'en-US' : 'ar-EG-u-nu-latn') : ''; }
+function fmtDate(v){ return v ? new Date(v).toLocaleString(en() ? zxLocale() : 'ar-EG-u-nu-latn') : ''; }
 function badges(a){
   var bt = getBadgeTypeFromData(a); if (!bt || bt === 'none') return '';
   return ' <img class="post-header-badge" src="' + esc(badgeSrc(bt)) + '">' + (bt === 'black' && a.customIcon ? '<img class="post-header-badge zx-mini" style="pointer-events:none" src="' + esc(a.customIcon) + '">' : '');
 }
 async function buildCard(id, p){
+  if (window.zxMarkSensitive) zxMarkSensitive(p);
   var a = await person(p.author), bt = getBadgeTypeFromData(a);
   var st = getPostDisplayStats(p, p.commentsCount || 0), q = "'" + esc(id) + "'";
   var media = buildPostMediaHtml(p);
-  if (a.imagesBlocked === true && p.author !== currentUserKey && currentBadgeType !== 'black') media = '<div class="zx-note"><i class="fas fa-ban"></i><p>' + tx('الوسائط محجوبة من قِبل الإدارة', 'Media hidden by moderators') + '</p></div>';
+  if (a.imagesBlocked === true && a.mediaBlock === true && p.author !== currentUserKey && currentBadgeType !== 'black') media = '<div class="zx-note"><i class="fas fa-ban"></i><p>' + tx('الوسائط محجوبة من قِبل الإدارة', 'Media hidden by moderators') + '</p></div>';
   function btn(cls, icon, call, count, cid){ return '<button class="post-action-btn' + cls + '"' + (call ? ' onclick="' + call + '"' : '') + '><i class="fas ' + icon + '"></i><span class="count"' + (cid ? ' id="' + cid + esc(id) + '"' : '') + '>' + formatCountNum(count) + '</span></button>'; }
   var c = el('<div class="post-card" data-zx-id="' + esc(id) + '"><div class="post-header"><img class="post-header-avatar" loading="lazy" src="' + esc(a.avatar || DEFAULT_AVATAR) + '"><div class="post-header-info"><div class="post-header-name">' + esc(a.name || 'User') + badges(a) + '</div><div class="post-header-username">@' + esc(a.username || 'user') + '</div></div></div>' +
     (p.caption ? '<div class="post-caption">' + linkifyMentions(p.caption) + '</div>' : '') +
@@ -10493,13 +10526,14 @@ async function decorate(card){
   var id = cardId(card), bar = card.querySelector('.post-actions'), head = card.querySelector('.post-header');
   if (!id || !bar || card.dataset.zxDone) return;
   card.dataset.zxDone = '1';
-  if (!bar.querySelector('.fa-share')) bar.appendChild(el('<button class="post-action-btn zx-share"><i class="fas fa-share"></i></button>'));
+  if (!bar.querySelector('.fa-share')) bar.appendChild(el('<button class="post-action-btn zx-share"><i class="fas fa-share"></i><span class="count" id="shares-count-' + esc(id) + '">' + formatCountNum(getPostDisplayStats(posts[id], 0).shares) + '</span></button>'));
   var rp = el('<button class="post-action-btn zx-rp"><i class="fas fa-retweet"></i><span class="count">0</span></button>');
   var bm = el('<button class="post-action-btn zx-bm"><i class="far fa-bookmark"></i></button>');
   var eye = bar.querySelector('.fa-eye'), eyeBtn = eye && eye.closest('button');
   if (eyeBtn) { eyeBtn.removeAttribute('onclick'); eyeBtn.classList.add('zx-eye'); eyeBtn.after(bm); bar.insertBefore(rp, eyeBtn); } else bar.append(rp, bm);
   try {
     var p = await getPost(id); if (!p) return;
+    var sh = bar.querySelector('.zx-share .count'); if (sh) sh.textContent = formatCountNum(getPostDisplayStats(p, 0).shares);
     card.dataset.zxAuthor = p.author;
     if (p.moderated) card.dataset.zxModerated = '1';
     card.classList.toggle('zx-sensitive', !!p.sensitive);
@@ -10513,7 +10547,7 @@ async function decorate(card){
   } catch(e){ console.warn(e); }
 }
 function paintSaved(b, on){ b.classList.toggle('zx-on', on); b.querySelector('i').className = (on ? 'fas' : 'far') + ' fa-bookmark'; }
-function paintRepost(b, p){ b.querySelector('.count').textContent = arr(p.reposts).length; b.classList.toggle('zx-on', arr(p.reposts).indexOf(currentUserKey) > -1); }
+function paintRepost(b, p){ b.querySelector('.count').textContent = formatCountNum(Math.max(arr(p.reposts).length, p.fakeRepostsCount || 0)); b.classList.toggle('zx-on', arr(p.reposts).indexOf(currentUserKey) > -1); }
 async function toggleSave(id, btn){
   if (!need()) return;
   var m = await me(true), on = m.saved.indexOf(id) < 0;
@@ -10877,7 +10911,7 @@ function buildSettings(){
   head('إعدادات التطبيق', 'App settings');
   row('fa-moon', 'مظهر التطبيق', 'App theme', 'فاتح، داكن، أزرق', 'Light, dark, blue');
   add('<div class="zx-pick"></div>').appendChild(theme);
-  row('fa-language', 'اللغة', 'Language', 'العربية أو الإنجليزية', 'Arabic or English');
+  row('fa-language', 'اللغة', 'Language', 'اختر من خمس لغات', 'Five languages');
   add('<div class="zx-pick"></div>').appendChild(lang);
   row('fa-door-open', 'صفحة البداية', 'Start page', 'ما يظهر عند فتح التطبيق', 'What opens first');
   var start = add('<div class="zx-pick"><div class="post-privacy-toggle"><button type="button" data-v="homePage" data-ar="الصفحة الرئيسية" data-en="Home"></button><button type="button" data-v="morePage" data-ar="المجتمع" data-en="Community"></button></div></div>');
@@ -10922,14 +10956,15 @@ function occasionFor(now){
 }
 function occasion(){
   var test = new URLSearchParams(location.search).get('occasion');
-  var o = localStorage.getItem('effectsOff') ? '' : (test || occasionFor(new Date()));
-  var art = { christmas: '❄', newyear: '✨', ramadan: '🌙', eid: '🎉', easter: '🌸' }[o];
+  var chosen = localStorage.getItem('zxSiteEffect') || '';
+  var o = localStorage.getItem('effectsOff') ? '' : (chosen || test || occasionFor(new Date()));
+  var art = { christmas: '❄', newyear: '✨', ramadan: '🌙', eid: '🎉', easter: '🌸', hearts: '❤', stars: '⭐', balloons: '🎈' }[o];
   if (!art) { document.body.removeAttribute('data-occasion'); return; }
   var rows = []; for (var i = 0; i < 8; i++) rows.push(i % 2 ? '  ' + art + '    ' + art + '   ' + art : art + '   ' + art + '     ' + art);
   var all = rows.concat(rows).join('\\A ');
   document.body.dataset.occasion = o; document.body.style.setProperty('--oc-art', '"' + all + '"');
 }
-occasion();
+window.zxOccasion = occasion; occasion();
 
 /* ---------- إخفاء زر النشر عند النزول ---------- */
 var lastY = 0;
@@ -11038,7 +11073,7 @@ function bubbleFor(id, m){
       card.classList.toggle('zx-sensitive', !!p.sensitive);
     }).catch(function(){});
   } else b.appendChild(el('<span class="zx-user">' + (linkifyMentions(m.text || '') || ' ') + '</span>'));
-  if (d) b.appendChild(el('<span class="msg-time">' + d.toLocaleTimeString(en() ? 'en-US' : 'ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) + (mine ? (m.read ? ' ✓✓' : ' ✓') : '') + '</span>'));
+  if (d) b.appendChild(el('<span class="msg-time">' + d.toLocaleTimeString(en() ? zxLocale() : 'ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) + (mine ? (m.read ? ' ✓✓' : ' ✓') : '') + '</span>'));
   var pick = function(){ setReply({ id: id, from: m.from, text: m.postId ? tx('منشور', 'Post') : String(m.text || '').slice(0, 120) }); };
   row.querySelector('.zx-replybtn').onclick = pick;
   b.ondblclick = pick;
@@ -11069,7 +11104,7 @@ window.openChatWith = async function(partner){
       var box = $('chatMessages'), near = !box.children.length || box.scrollHeight - box.scrollTop - box.clientHeight < 120, day = '';
       box.innerHTML = snap.empty ? '<div class="zx-day">' + tx('ابدأ المحادثة...', 'Start the conversation...') + '</div>' : '';
       snap.forEach(function(ds){
-        var m = ds.data(), k = m.createdAt ? new Date(m.createdAt).toLocaleDateString(en() ? 'en-US' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        var m = ds.data(), k = m.createdAt ? new Date(m.createdAt).toLocaleDateString(en() ? zxLocale() : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
         if (k && k !== day) { day = k; box.appendChild(el('<div class="zx-day">' + k + '</div>')); }
         box.appendChild(bubbleFor(ds.id, m));
       });
@@ -11116,7 +11151,7 @@ sendBtn.onclick = async function(e){
         b.onclick = async function(){
           if (u.d.disableChat && currentBadgeType !== 'black' && !(await zxContacted(u.key))) { alert(tx('هذا المستخدم قام بتعطيل خاصية استقبال الرسائل.', 'This user has turned off messages.')); return; }
           b.disabled = true;
-          try { await send(u.key, { text: tx('منشور', 'Post'), postId: postId }, '📄 ' + tx('منشور', 'Post')); await fb.setDoc(fb.doc(fb.db, 'posts', postId), { sharesCount: (p.sharesCount || 0) + 1 }, { merge: true }); b.textContent = tx('تم الإرسال ✓', 'Sent ✓'); } catch(x){ b.disabled = false; alert(x.message); }
+          try { await send(u.key, { text: tx('منشور', 'Post'), postId: postId }, '📄 ' + tx('منشور', 'Post')); p.sharesCount = (p.sharesCount || 0) + 1; await fb.setDoc(fb.doc(fb.db, 'posts', postId), { sharesCount: p.sharesCount }, { merge: true }); if (window.zxPaintShares) zxPaintShares(postId, p); b.textContent = tx('تم الإرسال ✓', 'Sent ✓'); } catch(x){ b.disabled = false; alert(x.message); }
         };
         list.appendChild(b);
       });
@@ -11284,7 +11319,7 @@ window.addEventListener('app-language', paintRow); paintRow();
 .post-card .post-actions { display: flex !important; flex-wrap: nowrap; gap: 0 !important; width: 100%; box-sizing: border-box; }
 .post-card .post-actions .post-action-btn { flex: 1 1 0 !important; min-width: 0 !important; gap: 3px !important; padding: 8px 1px !important; white-space: nowrap; }
 .post-card .post-actions .count { font-size: 12px !important; min-width: 0 !important; }
-.post-card .post-actions .zx-bm, .post-card .post-actions .zx-share { flex: 0 0 34px !important; }
+.post-card .post-actions .zx-bm { flex: 0 0 34px !important; }
 /* الزر العائم: ظل خلفه، أسفل قليلاً، وجهته حسب اللغة */
 .fab-container, .post-create-btn { left: auto !important; right: 18px !important; bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
 html[dir="rtl"] .fab-container, html[dir="rtl"] .post-create-btn { right: auto !important; left: 18px !important; }
@@ -11350,7 +11385,8 @@ function videoSrc(p){ return p.videoHls || p.playbackUrl || p.mediaUrl || arr(p.
 function isCloud(u){ return /res\.cloudinary\.com\/.+\/video\/upload\//.test(u || ''); }
 
 /* ---------- روابط تيليجرام تنتهي صلاحيتها بعد ساعة: نجددها عند الحاجة ---------- */
-var fresh = {};
+var fresh = {}; try { fresh = JSON.parse(localStorage.getItem('zxLinks') || '{}'); } catch(e){}
+function saveLinks(){ var keys = Object.keys(fresh).filter(function(k){ return Date.now() - fresh[k].t < 45 * 60000; }).slice(-150), o = {}; keys.forEach(function(k){ o[k] = fresh[k]; }); try { localStorage.setItem('zxLinks', JSON.stringify(o)); } catch(e){} }
 window.zxMediaUrl = async function(url, fileId, created, force){
   if (!fileId || !/api\.telegram\.org\/file\//.test(url || '')) return url;
   if (!force && fresh[fileId] && Date.now() - fresh[fileId].t < 45 * 60000) return fresh[fileId].u;
@@ -11359,7 +11395,7 @@ window.zxMediaUrl = async function(url, fileId, created, force){
     var r = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/getFile?file_id=' + encodeURIComponent(fileId));
     var j = await r.json(); if (!j.ok) return url;
     var u = 'https://api.telegram.org/file/bot' + TELEGRAM_BOT_TOKEN + '/' + j.result.file_path;
-    fresh[fileId] = { u: u, t: Date.now() }; return u;
+    fresh[fileId] = { u: u, t: Date.now() }; saveLinks(); return u;
   } catch(e){ return url; }
 };
 
@@ -11531,7 +11567,7 @@ var publishing = false, _publish = window.publishPost;
 window.publishPost = async function(){ if (publishing) return; publishing = true; try { return await _publish.apply(this, arguments); } finally { publishing = false; } };
 
 /* ---------- قائمة الثلاث نقاط: تثبيت، تعديل، تنزيل، حذف، إبلاغ ---------- */
-function canDownload(p){ return !!(p && arr(p.mediaUrls).length && (p.allowDownload || p.author === currentUserKey || currentBadgeType === 'black')); }
+function canDownload(p){ return !!(p && (arr(p.mediaUrls).length || (isVideo(p) && videosOf(p).length)) && (p.allowDownload || p.author === currentUserKey || currentBadgeType === 'black')); }
 async function download(p, only){
   var urls = isVideo(p) ? await Promise.all(videosOf(p).filter(function(v, k){ return only === undefined || k === only; }).map(function(v){ return zxMediaUrl(v.url, v.fileId, p.createdAt); })) : arr(p.mediaUrls);
   for (var i = 0; i < urls.length; i++) {
@@ -11574,7 +11610,7 @@ function edit(id, p, authorBlack){
 var myPins = { key: null, list: [] };
 async function loadPins(){ var key = currentUserKey; if (!key) return []; var list = arr((await Z.profile(key)).pinnedPosts); myPins = { key: key, list: list }; return list; }
 setTimeout(function(){ loadPins().catch(function(){}); }, 2500);
-window.zxPostMenu = async function(id){
+window.zxPostMenu = async function(id, quick){
   try {
     var p = Z.posts[id] || await Z.getPost(id); if (!p) return;
     var shown = document.querySelector('.post-card[data-zx-id="' + id + '"][data-zx-author]');
@@ -11594,14 +11630,34 @@ window.zxPostMenu = async function(id){
       acts.push(['fa-pen', tx('تعديل المنشور', 'Edit post'), function(){ edit(id, p, black); }]);
     }
     if (canDownload(p)) acts.push(['fa-download', tx('تنزيل', 'Download'), function(){ return download(p); }]);
+    if (currentBadgeType === 'black' && p.mediaType !== 'text') acts.push(['fa-eye-slash', p.sensitive ? tx('إلغاء تشويش المنشور', 'Remove blur') : tx('تشويش هذا المنشور', 'Blur this post'), async function(){
+      var on = !p.sensitive; await Z.save('posts', id, { sensitive: on, sensitiveOff: !on }); p.sensitive = on; p.sensitiveOff = !on;
+      document.querySelectorAll('.post-card[data-zx-id="' + id + '"]').forEach(function(c){ c.classList.toggle('zx-sensitive', on); if (on) c.querySelectorAll('.post-image-wrap, .post-video-wrap').forEach(zxVeil); else c.querySelectorAll('.zx-veil').forEach(function(v){ v.parentElement.classList.remove('zx-veiled'); v.remove(); }); });
+      var slide = document.querySelector('#zxReels .zx-reel[data-id="' + id + '"]'); if (slide) { slide.classList.toggle('zx-sensitive', on); if (on) zxVeil(slide); else slide.querySelectorAll('.zx-veil').forEach(function(v){ v.remove(); }); }
+      if (window.toast) toast(tx('تم الحفظ', 'Saved'));
+    }]);
     if (mine || isAdminType(currentBadgeType)) acts.push(['fa-trash', tx('حذف المنشور', 'Delete post'), async function(){
       await deletePost(id);
       if (!(await Z.getPost(id, true))) { zxCloseReels(); Z.closeDetail(); document.querySelectorAll('.post-card[data-zx-id="' + id + '"]').forEach(function(c){ c.remove(); }); }
     }]);
     if (!mine && !black) acts.push(['fa-flag', tx('إبلاغ عن المنشور', 'Report post'), function(){ Z.report(id, p); }]);
+    if (quick) { // ضغطة مطولة: اختصارات الحفظ أولاً
+      acts = acts.filter(function(a){ return a[0] !== 'fa-download'; });
+      var kept = !!currentUserKey && arr((await Z.me(true)).saved).indexOf(id) > -1;
+      acts.unshift(['fa-bookmark', kept ? tx('إزالة من المحفوظات', 'Remove from saved') : tx('حفظ في المحفوظات', 'Add to saved'), async function(){
+        if (!currentUserKey) { alert(t('login_first')); return; }
+        var mine_ = await Z.me(true), on = mine_.saved.indexOf(id) < 0;
+        var list = on ? mine_.saved.concat(id) : mine_.saved.filter(function(x){ return x !== id; });
+        await Z.save('profiles', currentUserKey, { saved: list }); mine_.saved = list;
+        document.querySelectorAll('.post-card[data-zx-id="' + id + '"] .zx-bm').forEach(function(b){ b.classList.toggle('zx-on', on); b.querySelector('i').className = (on ? 'fas' : 'far') + ' fa-bookmark'; });
+        if (window.toast) toast(on ? tx('تمت الإضافة إلى المحفوظات', 'Saved') : tx('أُزيل من المحفوظات', 'Removed'));
+      }]);
+      if (canDownload(p)) acts.unshift(['fa-download', tx('حفظ الفيديو على الجهاز', 'Save video to device'), function(){ return download(p, quick.k); }]);
+    }
     if (!acts.length) return;
     var m = Z.modal(acts.map(function(a){ return '<button type="button" style="text-align:start"><i class="fas ' + a[0] + '"></i>&nbsp; ' + a[1] + '</button>'; }).join('') + '<button type="button" data-close>' + tx('إلغاء', 'Cancel') + '</button>');
     m.querySelectorAll('.zx-box button:not([data-close])').forEach(function(b, i){ b.onclick = function(){ m.remove(); Promise.resolve(acts[i][2]()).catch(function(e){ alert(e.message); }); }; });
+    return m;
   } catch(e){ alert(e.message); }
 };
 
@@ -11657,13 +11713,32 @@ window.loadStories = async function(){
 
 /* ---------- صفحة المنشور (رابط المشاركة) ---------- */
 window.zxInlineVideo = function(card, p){
+  var id = card.dataset.zxId, auto = true;
   card.querySelectorAll('.zx-vthumb').forEach(function(box){
-    var item = videosOf(p)[+box.dataset.k || 0], veil = box.querySelector('.zx-veil');
-    var poster = box.querySelector('img'), v = el('<video controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>');
+    var k = +box.dataset.k || 0, item = videosOf(p)[k], veil = box.querySelector('.zx-veil');
+    var poster = box.querySelector('img'), v = el('<video playsinline webkit-playsinline preload="auto" controlsList="nodownload" disablepictureinpicture oncontextmenu="return false"></video>');
     if (poster) v.poster = poster.src;
+    var bar = el('<div class="zx-ctl zx-pbar"><button type="button" data-c="play" aria-label="play"></button><span data-c="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="seek"><span data-c="dur">0:00</span><button type="button" data-c="mute" aria-label="mute"></button><button type="button" data-c="full" aria-label="full screen"><i class="fas fa-expand"></i></button><button type="button" data-c="dl" aria-label="download"><i class="fas fa-download"></i></button></div>');
+    var c = {}; bar.querySelectorAll('[data-c]').forEach(function(n){ c[n.dataset.c] = n; });
+    var range = bar.querySelector('input'), seeking = false;
     box.className = 'post-video-wrap zx-inline' + (veil ? ' zx-veiled' : ''); box.innerHTML = ''; box.appendChild(v); if (veil) box.appendChild(veil);
-    var again = false;
-    function set(force){ zxMediaUrl(item.url, item.fileId, p.createdAt, force).then(function(u){ if (isHlsUrl(u) && window.Hls && Hls.isSupported()) { var h = new Hls(); h.loadSource(u); h.attachMedia(v); } else v.src = u; }); }
+    box.after(bar);
+    function time(x){ if (!isFinite(x)) return '0:00'; var m = Math.floor(x / 60), n = Math.floor(x % 60); return m + ':' + (n < 10 ? '0' : '') + n; }
+    function paint(){ c.play.innerHTML = '<i class="fas ' + (v.paused ? 'fa-play' : 'fa-pause') + '"></i>'; c.mute.innerHTML = '<i class="fas ' + (v.muted ? 'fa-volume-xmark' : 'fa-volume-high') + '"></i>'; }
+    function play(){ var r = v.play(); if (r) r.catch(function(e){ if (e.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.play().catch(function(){}); } }); }
+    ['play', 'pause', 'volumechange'].forEach(function(n){ v.addEventListener(n, paint); });
+    v.addEventListener('play', function(){ document.querySelectorAll('#zxDetail video').forEach(function(o){ if (o !== v) o.pause(); }); });
+    v.addEventListener('loadedmetadata', function(){ c.dur.textContent = time(v.duration); });
+    v.addEventListener('timeupdate', function(){ c.now.textContent = time(v.currentTime); if (!seeking && v.duration) range.value = Math.round(v.currentTime / v.duration * 1000); });
+    range.oninput = function(){ seeking = true; if (v.duration) c.now.textContent = time(v.duration * range.value / 1000); };
+    range.onchange = function(){ if (v.duration) v.currentTime = v.duration * range.value / 1000; seeking = false; };
+    c.play.onclick = function(){ if (v.paused) play(); else v.pause(); };
+    c.mute.onclick = function(){ v.muted = !v.muted; paint(); };
+    c.full.onclick = function(){ v.pause(); Z.closeDetail(); zxOpenReels(id, k); };
+    c.dl.hidden = !canDownload(p); c.dl.onclick = function(){ download(p, k).catch(function(e){ alert(e.message); }); };
+    v.zxToggle = c.play.onclick; paint();
+    var again = false, first = auto; auto = false;
+    function set(force){ zxMediaUrl(item.url, item.fileId, p.createdAt, force).then(function(u){ if (!v.isConnected) return; if (isHlsUrl(u) && window.Hls && Hls.isSupported()) { var h = new Hls(); h.loadSource(u); h.attachMedia(v); } else v.src = u; if (first) play(); }); }
     v.onerror = function(){ if (!again) { again = true; set(true); } };
     set();
   });
@@ -11698,8 +11773,6 @@ window.zxExternalLive = async function(content, data, storyId){
   content.appendChild(box);
 };
 
-var _open = window.zxOpenPost;
-window.zxOpenPost = async function(id){ history.pushState({ zx: 'post' }, ''); await _open(id); };
 
 /* ---------- الريلز: ثلاثة مشغلات (السابق والحالي والتالي) للتشغيل السريع ---------- */
 var R = null, BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -11833,9 +11906,10 @@ function openReels(startId, startK){
     need.forEach(function(j){
       if (players.some(function(P){ return P.j === j; })) return;
       var P = players.filter(function(x){ return x.j < 0; })[0]; P.j = j; P.retried = false;
-      slides[j].prepend(P.el); load(P);
+      // الأولوية للمقطع الحالي، والمجاوران يُحمّلان بعد أن يبدأ
+      P.el.preload = j === i ? 'auto' : 'metadata'; slides[j].prepend(P.el); load(P);
     });
-    var A = cur(); A.el.muted = pref('reelsMuted', 'off') === 'on';
+    var A = cur(); A.el.preload = 'auto'; A.el.muted = pref('reelsMuted', 'off') === 'on';
     if (A.el.ended) A.el.currentTime = 0;
     var it = r.items[i], p = Z.posts[it.id];
     c.dl.hidden = !canDownload(p); c.q.textContent = isCloud(it.v.url) && pref('reelsQuality', 'auto') !== 'auto' ? pref('reelsQuality') + 'p' : 'HD';
@@ -11848,6 +11922,7 @@ function openReels(startId, startK){
   players.forEach(function(P){
     var v = P.el, on = function(n, fn){ v.addEventListener(n, function(){ if (R === r && P.j > -1) fn(cur() === P); }); };
     ['loadeddata', 'playing'].forEach(function(n){ on(n, function(){ v.classList.add('zx-ready'); }); });
+    on('playing', function(a){ if (a) players.forEach(function(x){ if (x !== P && x.j > -1) x.el.preload = 'auto'; }); });
     ['play', 'pause', 'volumechange'].forEach(function(n){ on(n, function(a){ if (a) paint(); }); });
     on('loadedmetadata', function(a){ if (a) { c.dur.textContent = time(v.duration); pill(); if (land) turn(); } });
     on('timeupdate', function(a){ if (!a) return; c.now.textContent = time(v.currentTime); if (!r.seeking && v.duration) range.value = Math.round(v.currentTime / v.duration * 1000); });
@@ -11881,8 +11956,8 @@ function openReels(startId, startK){
   var y0 = null, t0 = 0, dy = 0, dragged = false;
   box.addEventListener('touchstart', function(e){ e.stopPropagation(); dragged = false; dy = 0; y0 = !land && e.touches.length === 1 && !e.target.closest('.zx-ctl, .post-caption.zx-open') ? e.touches[0].clientY : null; t0 = Date.now(); }, { passive: true });
   box.addEventListener('touchmove', function(e){
-    e.stopPropagation(); if (y0 === null) return; dy = e.touches[0].clientY - y0; if (Math.abs(dy) < 10 && !dragged) return;
-    dragged = true; full.hidden = true; e.preventDefault();
+    e.stopPropagation(); if (y0 === null) return; if (e.cancelable) e.preventDefault(); dy = e.touches[0].clientY - y0; if (Math.abs(dy) < 10 && !dragged) return;
+    dragged = true; full.hidden = true;
     var h = box.clientHeight, edge = (dy > 0 && r.i === 0) || (dy < 0 && r.i === slides.length - 1), move = Math.max(-h, Math.min(h, edge ? dy / 4 : dy));
     track.style.transition = 'none'; track.style.transform = 'translate3d(0,calc(' + (-r.i * 100) + '% + ' + move + 'px),0)';
   }, { passive: false });
@@ -11905,32 +11980,105 @@ function openReels(startId, startK){
   document.addEventListener('keydown', r.keys); window.addEventListener('resize', r.resize);
   box.addEventListener('click', function(e){
     if (dragged) { dragged = false; e.preventDefault(); e.stopPropagation(); return; }
-    if (e.target.closest('#zxReelsClose')) { zxCloseReels(); if (history.state && history.state.zx === 'reels') history.back(); return; }
+    if (e.target.closest('#zxReelsClose')) { zxCloseReels(); return; }
     if (e.target.closest('.zx-full')) return setLand(true);
     if (e.target.closest('.zx-unrotate')) return setLand(false);
     var cap = e.target.closest('.post-caption'); if (cap && !e.target.closest('a')) { cap.classList.toggle('zx-open'); return; }
     // النقر على المقطع يخفي عناصر التحكم والبيانات أو يعيدها. الإيقاف من زر المشغل
-    var t = e.target; if (t.tagName === 'VIDEO' || t.classList.contains('zx-reel')) clean(!box.classList.contains('zx-clean'));
+    var t = e.target; if (t.tagName !== 'VIDEO' && !t.classList.contains('zx-reel')) return;
+    var at = r.i, slide = slides[at]; if (!slide) return;
+    tapVideo(e, slide.querySelector('.post-card'), slide.dataset.id, function(){ if (R === r && r.i === at) clean(!box.classList.contains('zx-clean')); });
   }, true);
-  history.pushState({ zx: 'reels' }, '');
-  function start(){
-    var list = reelList(startId, startK); r.items = list.items;
+  function slide(it, i){ var s = el('<div class="zx-reel"></div>'), p = zxMarkSensitive(Z.posts[it.id]); s.dataset.id = it.id; s.dataset.k = it.k; s.style.top = (i * 100) + '%'; if (p && p.sensitive) s.classList.add('zx-sensitive'); track.appendChild(s); return s; }
+  function start(only){
+    var list = reelList(startId, startK); r.items = only ? list.items.filter(function(x){ return x.id === startId; }) : list.items;
     if (!r.items.length) { zxCloseReels(); if (window.toast) toast(tx('لا توجد مقاطع بعد', 'No videos yet')); return; }
-    slides = r.items.map(function(it, i){ var s = el('<div class="zx-reel"></div>'); s.dataset.id = it.id; s.dataset.k = it.k; s.style.top = (i * 100) + '%'; track.appendChild(s); return s; });
-    go(list.first);
+    slides = r.items.map(slide);
+    go(only ? Math.min(startK || 0, r.items.length - 1) : list.first);
+  }
+  // باقي المقاطع تُضاف بعد أن يبدأ المقطع المختار
+  function more(){
+    var have = {}; r.items.forEach(function(x){ have[x.id] = 1; });
+    var add = reelList(null).items.filter(function(x){ return !have[x.id]; });
+    add.forEach(function(x){ r.items.push(x); slides.push(slide(x, slides.length)); });
+    var j = r.i + 1, P = players.filter(function(x){ return x.j < 0; })[0];
+    if (add.length && P && slides[j] && !players.some(function(x){ return x.j === j; })) { P.j = j; P.retried = false; P.el.preload = 'auto'; slides[j].prepend(P.el); load(P); fill(j); }
   }
   if (allReady && (!startId || Z.posts[startId])) start();
-  else Z.allPosts().then(function(){ allReady = true; if (R === r) start(); }).catch(function(e){ zxCloseReels(); alert(e.message); });
+  else {
+    var early = !!(startId && Z.posts[startId] && isVideo(Z.posts[startId])); if (early) start(true);
+    Z.allPosts().then(function(){ allReady = true; if (R === r) { if (early) more(); else start(); } }).catch(function(e){ if (R === r && !early) { zxCloseReels(); alert(e.message); } });
+  }
 }
 window.zxOpenReels = openReels;
 new Image().src = 'https://res.cloudinary.com/dtdnb4yp1/image/upload/v1796004648/Cloudinary_Archive_2026-11-30_04_10_1_Originals_dkqoxy.webp';
 var allReady = false;
 setTimeout(function(){ if (!allReady) Z.allPosts().then(function(){ allReady = true; }).catch(function(){}); }, 3500);
 
-window.addEventListener('popstate', function(){
-  if (R) { if (!history.state || history.state.zx !== 'reels') zxCloseReels(); }
-  else if ($('zxDetail')) Z.closeDetail();
-});
+/* ---------- نقرتان للإعجاب، وضغطة مطولة لقائمة المقطع ---------- */
+var liking = {};
+function hearts(x, y){
+  function add(cls, vars){ var h = el('<span class="zx-heart' + cls + '"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 21.4C5.4 16.7 2 12.9 2 8.8 2 5.7 4.4 3.4 7.3 3.4c1.9 0 3.7 1 4.7 2.600c1-1.600 2.8-2.600 4.7-2.600C19.6 3.4 22 5.7 22 8.8c0 4.1-3.400 7.900-10 12.600z"/></svg></span>'); h.style.left = x + 'px'; h.style.top = y + 'px'; for (var k in vars) h.style.setProperty(k, vars[k]); document.body.appendChild(h); setTimeout(function(){ h.remove(); }, 950); }
+  add('', { '--r': (Math.random() * 36 - 18) + 'deg' });
+  for (var i = 0; i < 6; i++) { var a = i / 6 * 6.283 + Math.random(), d = 60 + Math.random() * 40; add(' mini', { '--x': Math.cos(a) * d + 'px', '--y': Math.sin(a) * d + 'px' }); }
+}
+// النقرتان تضيفان الإعجاب فقط ولا تلغيانه
+async function doubleLike(card, id, x, y){
+  if (!currentUserKey) { alert(t('login_first')); return; }
+  hearts(x, y);
+  if (liking[id]) return; liking[id] = true;
+  try {
+    var p = await Z.getPost(id, true);
+    if (p && arr(p.likes).indexOf(currentUserKey) < 0) {
+      var b = card && card.querySelector('[onclick*="toggleLike("]');
+      if (!b) b = el('<div><button class="post-action-btn"><span class="count"></span></button></div>').firstChild;
+      b.classList.add('liked'); await toggleLike(id, b);
+    }
+  } catch(e){ console.warn(e); } finally { liking[id] = false; }
+}
+var tap = { at: 0, x: 0, y: 0, timer: null };
+function tapVideo(e, card, id, single){
+  var now = Date.now(), twice = now - tap.at < 300 && Math.abs(e.clientX - tap.x) < 60 && Math.abs(e.clientY - tap.y) < 60;
+  tap.at = now; tap.x = e.clientX; tap.y = e.clientY; clearTimeout(tap.timer);
+  if (twice) return doubleLike(card, id, e.clientX, e.clientY);
+  if (single) tap.timer = setTimeout(single, 300);
+}
+function videoAt(t){
+  if (!t || !t.closest || t.closest('.zx-ctl, .zx-veil, button, a, .post-card .post-header, .post-card .post-actions, .post-caption')) return null;
+  var slide = t.closest('#zxReels .zx-reel');
+  if (slide) return { id: slide.dataset.id, k: +slide.dataset.k || 0, card: slide.querySelector('.post-card') };
+  var box = t.tagName === 'VIDEO' && t.closest('#zxDetail .zx-inline');
+  if (box) { var card = box.closest('.post-card'); return card && { id: card.dataset.zxId, k: +box.dataset.k || 0, card: card }; }
+  return null;
+}
+var press = null, held = 0;
+function dropPress(){ if (press) { clearTimeout(press.timer); press = null; } }
+window.addEventListener('pointerdown', function(e){
+  dropPress(); held = 0;
+  var v = videoAt(e.target); if (!v || !e.isPrimary || e.button > 0) return;
+  // لا نعترض شريط تحكم مشغل صفحة المنشور
+  if (e.target.tagName === 'VIDEO' && e.target.controls && e.clientY > e.target.getBoundingClientRect().bottom - 60) return;
+  press = { x: e.clientX, y: e.clientY, v: v, video: e.target.tagName === 'VIDEO' && !e.target.closest('#zxReels'), timer: setTimeout(function(){
+    press = null; held = Date.now(); clearTimeout(tap.timer); tap.at = 0;
+    if (navigator.vibrate) try { navigator.vibrate(20); } catch(x){}
+    var lifted = false, menu = null;
+    function guard(){ if (menu && lifted) setTimeout(function(){ menu.style.pointerEvents = ''; }, 350); }
+    function up(){ lifted = true; window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); window.removeEventListener('touchend', up, true); guard(); }
+    window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); window.addEventListener('touchend', up, true);
+    zxPostMenu(v.id, { k: v.k }).then(function(m){ menu = m; if (m) { m.style.pointerEvents = 'none'; guard(); } });
+  }, 500) };
+}, true);
+window.addEventListener('pointermove', function(e){ if (press && Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) > 12) dropPress(); }, true);
+// صفحة المنشور (رابط المشاركة): مشغل المتصفح لا يرسل click دائماً فنعتمد على رفع الإصبع
+window.addEventListener('pointerup', function(e){ if (press && press.video) { var v = e.target; tapVideo(e, press.v.card, press.v.id, v.zxToggle); } }, true);
+['pointerup', 'pointercancel', 'scroll'].forEach(function(n){ window.addEventListener(n, dropPress, true); });
+window.addEventListener('contextmenu', function(e){ if (videoAt(e.target)) e.preventDefault(); }, true);
+window.addEventListener('click', function(e){
+  var v = videoAt(e.target); if (!v) return;
+  if (held && Date.now() - held < 8000) { held = 0; e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+window.addEventListener('dblclick', function(e){ if (videoAt(e.target)) e.preventDefault(); }, true);
+
 window.addEventListener('click', function(e){
   var t = e.target; if (!t.closest || t.closest('.zx-veil, .zx-snd')) return;
   var pdf = t.closest('.post-card a.post-pdf-wrap');
@@ -12039,20 +12187,25 @@ window.addEventListener('click', function(e){
 
 /* ---------- الترجمة التلقائية حسب لغة التطبيق ---------- */
 var cache = {}; try { cache = JSON.parse(localStorage.getItem('zxTr') || '{}'); } catch(e){}
+// false: نفس لغة التطبيق، true: لغة مختلفة، 'check': حروف لاتينية نحتاج معرفة لغتها
 function foreign(text){
-  var t = text.replace(/(https?:\/\/|www\.)\S+|[@#]\S+/g, ''), a = (t.match(/[ء-ي]/g) || []).length, l = (t.match(/[A-Za-z]/g) || []).length;
+  var t = String(text || '').replace(/(https?:\/\/|www\.)\S+|[@#]\S+/g, ''), a = (t.match(/[ء-ي]/g) || []).length, l = (t.match(/[A-Za-zÀ-ÿ]/g) || []).length;
   if (a + l < 3) return false;
-  return en() ? a > l : l > a;
+  var to = zxLang();
+  if (to === 'ar') return l > a;
+  return a > l ? true : 'check';
 }
 async function translate(text){
-  var to = en() ? 'en' : 'ar', key = to + ':' + text;
+  var to = zxLang(), key = 'v2:' + to + ':' + text;
+  if (to === 'ar') { var ar = (text.match(/[ء-ي]/g) || []).length; if (ar > (text.match(/[A-Za-z]/g) || []).length) { to = 'en'; key = 'v2:en:' + text; } }
   if (cache[key]) return cache[key];
   var keep = [], safe = text.replace(/(https?:\/\/|www\.)\S+|[@#][^\s]+/g, function(m){ keep.push(m); return 'XZ' + (keep.length - 1); });
   var r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + to + '&dt=t&q=' + encodeURIComponent(safe));
   var d = await r.json(), out = d[0].map(function(x){ return x[0] || ''; }).join('').replace(/XZ\s?(\d+)/gi, function(m, i){ return keep[i] || m; }).trim();
-  cache[key] = out; var keys = Object.keys(cache); if (keys.length > 150) delete cache[keys[0]]; setPref('zxTr', JSON.stringify(cache));
-  return out;
+  cache[key] = { out: out, src: String(d[2] || '').slice(0, 2) }; var keys = Object.keys(cache); if (keys.length > 150) delete cache[keys[0]]; setPref('zxTr', JSON.stringify(cache));
+  return cache[key];
 }
+window.zxTr = translate; window.zxForeign = foreign;
 var auto = function(){ return pref('autoTranslate', 'on') === 'on'; };
 var toTranslate = new IntersectionObserver(function(list){ list.forEach(function(e){ if (e.isIntersecting && e.target.zxRun) { toTranslate.unobserve(e.target); e.target.zxRun(); } }); }, { rootMargin: '200px' });
 window.zxCaption = function(card, p){
@@ -12066,7 +12219,7 @@ window.zxCaption = function(card, p){
     more.onclick = function(e){ e.stopPropagation(); var open = cap.classList.toggle('zx-clamp') === false; cap.classList.toggle('zx-open', open); more.textContent = open ? tx('عرض أقل', 'Show less') : tx('عرض المزيد', 'Show more'); };
     links.appendChild(more);
   }
-  if (!foreign(text)) { cap.zxRun = null; return; }
+  var kind = foreign(text); if (!kind) { cap.zxRun = null; return; }
   var btn = el('<button type="button" class="zx-tr"></button>'), shown = false, date = card.querySelector('.post-date');
   if (date) {
     var line = date.parentElement.classList.contains('zx-dateline') ? date.parentElement : null;
@@ -12076,13 +12229,17 @@ window.zxCaption = function(card, p){
   function label(){ btn.innerHTML = '<i class="fas fa-language"></i> ' + (shown ? tx('عرض الأصل', 'Show original') : tx('ترجمة', 'Translate')); }
   async function set(on, silent){
     btn.disabled = true;
-    try { var out = on ? await translate(text) : text; shown = on; cap.innerHTML = linkifyMentions(out); cap.dir = 'auto'; }
+    try { var out = on ? (await translate(text)).out : text; shown = on; cap.innerHTML = linkifyMentions(out); cap.dir = 'auto'; }
     catch(e){ if (!silent) alert(tx('تعذرت الترجمة، حاول مرة أخرى', 'Translation failed, try again')); }
     btn.disabled = false; label();
   }
   btn.onclick = function(e){ e.stopPropagation(); cap.zxRun = null; set(!shown); };
   label();
-  if (auto()) { cap.zxRun = function(){ if (!shown) set(true, true); }; toTranslate.observe(cap); }
+  if (kind === 'check') { // نعرف لغة النص عند ظهوره، ولا يظهر الزر إذا كانت هي لغة التطبيق
+    btn.hidden = true;
+    cap.zxRun = function(){ translate(text).then(function(r){ if (!btn.isConnected) return; if (r.src === zxLang()) return btn.remove(); btn.hidden = false; if (auto() && !shown) set(true, true); }).catch(function(){ btn.hidden = false; }); };
+    toTranslate.observe(cap);
+  } else if (auto()) { cap.zxRun = function(){ if (!shown) set(true, true); }; toTranslate.observe(cap); }
 };
 var watch = window.zxWatch;
 window.zxWatch = function(card, id, p){
@@ -12533,6 +12690,397 @@ window.addEventListener('app-language', function(){ setTimeout(paintAll, 60); })
 var _switch = window.switchTab;
 window.switchTab = function(id){ stop(); var r = _switch.apply(this, arguments); if (id === 'settingsPage') paintSettings(); if (id === 'accountPage') setTimeout(warnRequests, 1200); return r; };
 paintAll(); setTimeout(paintAll, 1600); setTimeout(warnRequests, 4000);
+})();
+</script>
+<style>
+/* ===== v9 ===== */
+/* بدون توهج خلف المنشورات: إطار أسود واضح حول كل منشور */
+html body #publicPostsContainer .post-card, html body .posts-container .post-card, html body #zxDetail .post-card { box-shadow: none !important; border: 1.5px solid #000 !important; }
+/* في الوضع الأسود لا يظهر الإطار الأسود على خلفية سوداء */
+html[data-theme="dark"] body #publicPostsContainer .post-card, html[data-theme="dark"] body .posts-container .post-card, html[data-theme="dark"] body #zxDetail .post-card { border-color: #3a3a3a !important; }
+@media (max-width: 370px) { .post-card .post-actions .post-action-btn i { font-size: 13px !important; } .post-card .post-actions .count { font-size: 11px !important; } .post-card .post-actions .zx-bm { flex-basis: 26px !important; } }
+/* القائمة السفلية سوداء داخل Clips مهما كان الوضع */
+html body.zx-clips-nav.zx-clips-nav.zx-clips-nav footer { background: #000 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-color: #1c1c1c !important; box-shadow: none !important; }
+html body.zx-clips-nav footer::before { background: none !important; }
+html body.zx-clips-nav footer .footer-label { color: #fff !important; text-shadow: none !important; }
+html body.zx-clips-nav footer .notification-dot { border-color: #000 !important; }
+/* قلب النقرتين */
+#zxReels, #zxReels video, #zxDetail video { touch-action: manipulation; }
+#zxReels video, #zxReels .zx-reel, #zxDetail video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.zx-heart { position: fixed; z-index: 100020; pointer-events: none; color: #ff2d55; width: 96px; height: 96px; margin: -48px 0 0 -48px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); animation: zxHeart .9s ease-out forwards; }
+.zx-heart.mini { width: 18px; height: 18px; margin: -9px 0 0 -9px; animation: zxMini .75s ease-out forwards; }
+@keyframes zxHeart { 0% { transform: scale(.2) rotate(var(--r)); opacity: 0; } 18% { transform: scale(1.25) rotate(var(--r)); opacity: 1; } 32% { transform: scale(.95) rotate(var(--r)); } 60% { transform: scale(1) rotate(var(--r)); opacity: 1; } 100% { transform: translateY(-90px) scale(1.15) rotate(var(--r)); opacity: 0; } }
+@keyframes zxMini { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
+.zx-cm { display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: var(--content-bg); border-radius: 10px; flex-shrink: 0; }
+.zx-cm > img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--card-bg); }
+.zx-cm > div { flex: 1; min-width: 0; text-align: start; color: var(--text-color); font-size: 13px; }
+</style>
+<script>
+(function(){
+var Z = window.zx;
+var $ = function(id){ return document.getElementById(id); };
+var en = function(){ return localStorage.getItem('lang') === 'en'; };
+var tx = function(a, b){ return en() ? b : a; };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
+function el(h){ var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+
+/* ---------- عدد المشاركات ---------- */
+window.zxPaintShares = function(id, p){
+  if (!p) return;
+  var n = formatCountNum(getPostDisplayStats(p, 0).shares);
+  document.querySelectorAll('[id="shares-count-' + id + '"]').forEach(function(s){ s.textContent = n; });
+};
+var _share = window.sharePost;
+window.sharePost = async function(id){
+  await _share.apply(this, arguments);
+  try { zxPaintShares(id, await Z.getPost(id, true)); } catch(e){}
+};
+
+/* ---------- التعليقات: تظهر الوهمية فوراً، والحقيقية تُجلب دفعة واحدة ---------- */
+var AR = ['رائع 🔥','منشور ممتاز','أتفق معك','👏👏','محتوى مفيد','شكراً على المشاركة','أحسنت','جزاك الله خيراً','تم','👍','معلومات قيمة','استمر'];
+var EN = ['Amazing 🔥','Great post','I agree with you','👏👏','Useful content','Thanks for sharing','Well done','Love this','Nice','👍','Very informative','Keep it up'];
+var turn = 0;
+function note(text){ return el('<p style="text-align:center;opacity:.6;padding:' + (text ? 20 : 6) + 'px;margin:0">' + (text || '<i class="fas fa-spinner fa-spin"></i>') + '</p>'); }
+// الأعداد الكبيرة تُعرض على دفعات حتى لا يتعطل الهاتف
+function addFakes(list, postId, need){
+  if (need <= 0) return;
+  var users = buildFakeUsers(Math.min(need, 600), postId), at = 0, texts = en() ? EN : AR;
+  var more = el('<button type="button" style="background:none;border:0;color:var(--tab-active-color);font:bold 13px inherit;padding:10px;cursor:pointer;flex-shrink:0">' + tx('عرض المزيد من التعليقات', 'Show more comments') + '</button>');
+  function batch(){
+    var part = document.createDocumentFragment();
+    users.slice(at, at + 30).forEach(function(u, k){
+      part.appendChild(el('<div class="zx-cm" data-fake style="opacity:.75;pointer-events:none;margin-bottom:6px"><img loading="lazy" src="' + esc(u.data.avatar || DEFAULT_AVATAR) + '"><div dir="auto"><b>' + esc(u.data.name) + '</b><div style="margin-top:4px">' + texts[((at + k) * 3 + (at + k >> 2)) % texts.length] + '</div></div></div>'));
+    });
+    at += 30; list.insertBefore(part, more.parentNode === list ? more : null);
+    if (at >= users.length) more.remove(); else if (more.parentNode !== list) list.appendChild(more);
+  }
+  more.onclick = batch; batch();
+}
+function row(c, u, postAuthor){
+  var d = c.data, bt = getBadgeTypeFromData(u);
+  var can = d.userId === currentUserKey || isAdminType(currentBadgeType) || (currentUserKey && currentUserKey === postAuthor);
+  var n = el('<div class="zx-cm"' + (d.replyTo ? ' style="margin-inline-start:20px;border-inline-start:3px solid var(--tab-active-color)"' : '') + '><img loading="lazy" src="' + esc(u.avatar || DEFAULT_AVATAR) + '"><div><b>' + esc(u.name || tx('مستخدم', 'User')) + '</b>' +
+    (bt && bt !== 'none' ? ' <img src="' + esc(badgeSrc(bt)) + '" style="width:15px;height:15px;vertical-align:-3px">' : '') +
+    (d.replyTo ? '<div style="font-size:11px;color:var(--tab-active-color);margin-top:4px;font-weight:bold"><i class="fas fa-reply-all"></i> ' + tx('رداً على ', 'Replying to ') + esc(d.replyToName) + '</div>' : '') +
+    '<div dir="auto" style="margin-top:4px;word-break:break-word">' + esc(d.text) + '</div><span data-reply style="display:inline-block;margin-top:5px;font-size:11px;color:var(--tab-active-color);cursor:pointer;font-weight:bold"><i class="fas fa-reply"></i> ' + tx('رد', 'Reply') + '</span></div>' +
+    (can ? '<i class="fas fa-trash" data-del style="color:#e0245e;cursor:pointer;font-size:14px;margin-top:5px"></i>' : '') + '</div>');
+  n.setAttribute('data-comment-id', c.id);
+  n.querySelector('[data-reply]').onclick = function(){ replyToComment(c.id, u.name || tx('مستخدم', 'User')); };
+  var del = n.querySelector('[data-del]'); if (del) del.onclick = function(){ deleteComment(c.id); };
+  return n;
+}
+window.loadComments = async function(postId){
+  var list = $('commentsList'); if (!list) return;
+  var mine = ++turn; list.innerHTML = '';
+  var cached = Z.posts[postId], loading = note();
+  list.appendChild(loading);
+  if (cached) { var had = cached.commentsCount || 0; addFakes(list, postId, getPostDisplayStats(cached, had).comments - had); }
+  try {
+    var fb = await getFB();
+    var got = await Promise.all([Z.getPost(postId, true), fb.getDocs(fb.query(fb.collection(fb.db, 'comments'), fb.where('postId', '==', postId)))]);
+    if (mine !== turn) return;
+    var post = got[0] || {}, rows = [];
+    got[1].forEach(function(s){ rows.push({ id: s.id, data: s.data() }); });
+    rows.sort(function(a, b){ return new Date(a.data.createdAt || 0) - new Date(b.data.createdAt || 0); });
+    var users = await Promise.all(rows.map(function(c){ return Promise.resolve(Z.person(c.data.userId)).then(function(u){ return u || {}; }, function(){ return {}; }); }));
+    if (mine !== turn) return;
+    list.innerHTML = '';
+    rows.forEach(function(c, i){ list.appendChild(row(c, users[i], post.author)); });
+    var need = getPostDisplayStats(post, rows.length).comments - rows.length;
+    addFakes(list, postId, need);
+    if (!rows.length && need <= 0) list.appendChild(note(tx('لا توجد تعليقات بعد. كن أول من يعلق!', 'No comments yet. Be the first!')));
+    if (need <= 0) list.scrollTop = list.scrollHeight;
+  } catch(e){
+    console.warn(e); if (mine !== turn) return;
+    loading.remove(); list.prepend(el('<p style="text-align:center;color:red;padding:10px">' + tx('خطأ في تحميل التعليقات', 'Could not load comments') + '</p>'));
+  }
+};
+
+/* تحميل الأيقونات النشطة مسبقاً حتى تتبدل بدون تأخير */
+document.querySelectorAll('footer img[data-active]').forEach(function(i){ new Image().src = i.getAttribute('data-active'); });
+updateThemeIcons();
+})();
+</script>
+<script>window.ZX_LANG={"en":["Home","Community","Products","Games","Premium","Account","Chats","More Apps","Buy me a coffee","Admin Panel","Settings & Support","Settings","My Account","App Theme","All","Electronics","Clothes","Accessories","Loading posts...","No posts yet","Chat with people you follow","No chats yet","Open someone profile and tap \"Message\"","Type a message...","Start the conversation...","Edit","Follow","Unfollow","Message","Followers","Following","Joined","My Posts","Login","Sign Up","Logout","Email","Password","Full Name","Username","Bio","Website URL","Profile Privacy","Public","Private","Save","Welcome","Sign in to your account or create a new one.","Don't have an account?","Create Account","Back","Forgot password?","Notifications","Messages","Appeals","No messages","No appeals","Create Post","Choose images","Publish","Cancel","Pin","Unpin","Delete Chat","Delete User","Change background","Delete","Are you sure you want to delete?","Saved","Deleted","Pinned","Unpinned","Language","Please login first","Chat Settings","Light","Dark","Blue","Verification Request","Information","Privacy Policy","Terms of Service","What do you want to publish?","Post","Story","Share photos with caption","Photo or live stream disappears after 24h","No products in this category","Store","You","Show labels","Hide labels","Copy link","WhatsApp","Other apps","Bottom bar labels","Live","Text or comment (optional)","* Regular video links are rejected. The link must be a live stream.","Privacy policy and app terms","Choose your app language","Subscribe for exclusive ad-free features","Subscribe now","Enjoy the latest games","Create account and send activation link","Activation link sent","We sent an activation link to:","Open your email, tap the link, then return to the app.","Resend link","Go to sign in","Account activation required","An activation link was sent to your email.","Open the link, then tap \"I activated my account\".","I activated my account","Resend activation link","Brown badge permission","Edit follower and following counts","Back to profile","Cover photo","Social links","Choose a platform...","Add","Pick a platform, type the username, then Add. Only added platforms appear.","Username or link","Block messages (hide the Message button)","Brown badge permissions only","Edit follower / following counts","To edit a post's engagement, open it and tap the chart icon 📊","This account is private. Follow to see its content.","Images","Video","Images (up to 5)","Choose a video","Supported formats: MP4 (best), WebM, MOV","Choose a PDF","PDF files only · up to 20 MB","Text / description","Privacy","Type your name","At least 6 characters","Write a bio...","SAR","?post=xxxx, link or ID","?profile=username, link or email","Storage SDK unavailable","Original","Green","Enter the email","Enter email and password","Enter your email first","Enter the stream link","Enter a profile link, username or email","Enter the post link or ID","Enter an image link or choose an image","Add an image for the story","Custom follower numbers","Add a comment...","Add to cart","Custom icon","Manage accounts and custom numbers","Chat settings","Close","Show original","Create account","Create post","Search for a user...","Start playing","Fetch a user first","Choose a user first","Choose a PDF file","Choose a post from the list","Choose a platform first","Choose images (","Upload an image from your device:","Invalid Telegram response","Continue","Username (without @)","Order now","Open a profile and tap \"Message\"","Default","Enter the username or link","Write something...","Write text or attach an image, video or PDF","Custom numbers","Custom numbers are visible to everyone. Placeholder comments are not interactive.","Pinned people","Likes","Settings & support","Name","Full name","Profile not found","Email or username","Incorrect email or password.","Invalid email address.","Invalid email","Account verification","Empty translation","Comments","Everyone","Quality","Maximum 5 images","Reply to","Home page","Paste a post or profile link, or type the ID / username.","Arabic","More apps","User not found","Shares","Views","File is over 700 KB — enable Firebase Storage for large files","Post not found","Post not found:","Media blocked by the administration","Upload timed out","Telegram upload timed out","None","Target profile:","Target profile: —","Profile:","Brown / Owner","Ignore","Translate","Sign in","My app - Products","These numbers appear on the profile. Placeholder accounts in the list are not clickable.","Edit engagement","Edit user data","Edit post engagement","Edit:","Could not send:","Could not connect to Firebase","Could not load the file","Could not open the account, try again","Could not read the file","Comment","Request a review","Auto","Done","Password reset link sent.","Review request sent","Verification removed","Product added to cart","Activation link resent to your email.","Sent","Updated","This account is verified because it belongs to an official organization.","Published successfully","Published — disappears after 24 hours","Profile photo updated","Cover photo updated","Signed out.","Signed in!","Your account is now active!","This account is verified as the official owner account.","Profile loaded:","User loaded","Post loaded","Comment deleted","Story deleted","Images blocked","Engagement numbers saved","Follow numbers saved:","Custom numbers saved","Data saved successfully","Post engagement saved","Suspension lifted","Unblocked","Username copied ✅","Link copied","Post published","Loading...","Uploading...","Fetching posts...","Opening file...","Winter jacket","Fetch","Fetch profile","Fetch post","Fetch user","Image is larger than 5 MB","Video is over 200 MB. Use a smaller file.","File exceeds the Telegram bot limit (~50 MB)","PDF is too large (under 25–40 MB preferred)","Translation failed, try again.","Loading error","Could not load notifications","Delete account permanently","Delete account permanently?","Delete chat","Delete user","Verified account","Your account is suspended. Reason:","My account","Save follow numbers","Save post engagement","Leather bag","About removing verification","Sign out","Profile privacy","Privacy check error:","Network error","Network error during Telegram upload","Error adding comment:","Delete error:","Follow error:","Publish error:","Error loading comments","Error loading posts","Error deleting comment:","Error:","Chat background","Gold","Post link / ID","Profile link / username / email","Live stream link (YouTube Live / Twitch)","Image link","Cover link","Reply","New reply to your comment","New reply:","Replied to you:","Replying to","Uploading PDF...","Uploading images...","Uploading images... (","Uploading video...","Wristwatch","Suspension reason:","Reason for review:","expired stories","Sign in first","Wireless earbuds","Privacy policy","Share photos with a description","Check out this post","Stream network","Medical lessons","Terms of service","A photo or live stream that disappears after 24 hours","Verification request","Review requests","Displayed followers","Displayed following","Sorry, this user has turned off messages.","The link must be a live stream (containing \"live\").","Show less","Show more","Show more.","Show more...","Message title:","Not authorized","Open","Open link","Storage failed","Stream failed","getFile failed","Telegram upload failed","Telegram failed","PDF upload to Telegram failed","Image upload failed","Image upload failed:","Cover upload failed:","Video upload to Telegram failed","Failed to upload image number","Could not read the translation","Unsuspend","Cotton shirt","Medical books","Password must be at least 6 characters","Password is too weak.","Don't show again","No notifications yet","No comments yet. Be the first!","No requests","No posts","No public posts","This user has no posts","No results","Not following anyone yet","You can't follow yourself","You can't message yourself","Missing CLOUDFLARE_ACCOUNT_ID","Missing TELEGRAM_BOT_TOKEN","No followers yet","Nothing pinned yet","No user","No file","Account not found @","No user found with that name.","Email not verified yet. Open the link and try again.","Share count was not saved","Telegram returned no file_id","Admin panel","Owner panel","Not now","How about buying the developer a coffee?","What do you want to post?","Owner","Your browser can't play this video.","Stopped","Terms violation","AI assistant","User","Share","Share profile","App theme","Info","PDF file","A great product at the best price and high quality","Post without text","Post:","User posts","My posts","SDK timeout","OK","New post","Message text:","Pattern 1","Pattern 2","Verification type","Smartphone","This email is already in use. Try signing in.","This account is verified.","This user has turned off messages.","Only available to brown-verified accounts","Only available to brown-verified (owner) accounts.","Delete this story permanently?","Enjoying the app?","Pink","You must choose an image","You must sign in","You must sign in first","Please choose a PDF file","Please choose a valid video","Please sign in first.","Please fill in all fields","You can only edit your own posts","See what’s happening","Continue without an account","Already have an account?","Show menus","Hide menus","Sign in to interact. Do you want to sign in now?","Please sign in first","Media hidden by moderators","Edited","More","Undo repost?","Repost","Add a comment (optional)","Report post","Report this post","Enter report details","Send","Report sent","This post is from a private account","reposted","Palestine","Choose...","Show on profile","Hide my email on the profile","Small icon next to badge","Remove icon","Delete account","Permanently delete your account? Your posts and stories will be removed. This cannot be undone.","Type your password to confirm","Account deleted","Could not delete the account:","Gay community badge","Learn more","Live text (optional)","Permanent live (no 24h expiry)","Name shown instead of yours","Live circle image","Enter a YouTube Live or Twitch link","Choose an image or video","Effects off","Effects on","Chat wallpaper","Or choose your own photo","Image too large","Post unavailable","Open post","Send in chat","Send to","Search name or username","This post can't be sent","Search for a user","Sent ✓","Checking content...","This video could not be read for checking. Convert it to MP4 (H.264) and try again","Could not check the content. Check your connection and try again","Upload blocked: inappropriate content","Blur sensitive content","For sensitive images and videos","On","Off","No posts from accounts you follow","Edit post","The post cannot be empty","Pin to my profile","You can pin up to 3 posts","Pinned to your profile","Download","Delete post","Remove from saved","Add to saved","Removed","Save video to device","This live link is not allowed","This stream cannot play here: the link is offline or its server blocks other sites.","Open the stream in a new tab","Full screen","Exit","Auto replay","Auto scroll","Tap for sound","This quality is not available for this video","This video could not be played","Auto scroll on","Auto scroll off","Video quality","This video has only one quality","No videos yet","This content may be sexual or political","Turn off in settings","Translation failed, try again","Choose videos (up to 5)","Switching to","Check your connection and try again","This session expired. Please log in again","Remove this account from this device?","Accounts","Open my account","Add account","Accounts saved on this device","Company username","Send document for review","Choose a file up to 10 MB","Company username requests","Documents arrive in your email. Check them before approving.","Approve @","Reject @","Hidden from your profile for your safety. Showing it can put you at risk in some countries. Enable it only if you are sure.","This account is private. Follow it and wait for approval to see its posts.","Requested","Follow request sent","Request cancelled","Your account is now private","Your account is now public","Account type","Follow requests","Accept","Reject","Public: everyone sees your posts","Private: approved followers only","People you message can still reply to you.","Autoplay in community","Play videos muted while scrolling","For private accounts","Play now","Play","Show more comments","Could not load comments","' + sb + '","Edit account","Your details, links and privacy","Request verification","Get a verified badge","About badge removal","Reasons and rules","Download my data","A TXT file of your profile data","Allow downloading my media","Permanent, asks to confirm","Light, dark, blue","Arabic or English","Start page","What opens first","Show or hide","Occasion effects","On or off","Clips auto scroll","Moves to the next video when one ends","Translate posts automatically","Into the app language, with show original","Saved accounts","Switch or add an account","Owner only","Community settings","App settings","For you","Videos","Reposts","Interacted","Posts","Press back again to exit","App effect for everyone","Automatic (by date)","Christmas","New Year","Ramadan","Eid","Easter","Hearts","Stars","Balloons","Blur this post","Remove blur","Block media","Show media","Five languages","On for new posts (can be changed before publishing)","Off for new posts (can be changed before publishing)","Show Original","Learn more."],"fr":["Accueil","Communauté","Produits","Jeux","Premium","Compte","Discussions","Plus d'applications","Offrez-moi un café","Panneau d'administration","Paramètres et aide","Paramètres","Mon compte","Thème de l'application","Tout","Électronique","Vêtements","Accessoires","Chargement des publications...","Aucune publication pour l'instant","Discutez avec les personnes que vous suivez","Aucune discussion pour l'instant","Ouvrez un profil et touchez « Message »","Écrivez un message...","Commencez la conversation...","Modifier","Suivre","Ne plus suivre","Message","Abonnés","Abonnements","Inscrit le","Mes publications","Connexion","S'inscrire","Déconnexion","E-mail","Mot de passe","Nom complet","Nom d'utilisateur","Bio","Adresse du site web","Confidentialité du profil","Public","Privé","Enregistrer","Bienvenue","Connectez-vous ou créez un nouveau compte.","Vous n'avez pas de compte ?","Créer un compte","Retour","Mot de passe oublié ?","Notifications","Messages","Recours","Aucun message","Aucun recours","Créer une publication","Choisir des images","Publier","Annuler","Épingler","Détacher","Supprimer la discussion","Supprimer l'utilisateur","Changer le fond","Supprimer","Voulez-vous vraiment supprimer ?","Enregistré","Supprimé","Épinglé","Détaché","Langue","Veuillez d'abord vous connecter","Paramètres de discussion","Clair","Sombre","Bleu","Demande de vérification","Informations","Politique de confidentialité","Conditions d'utilisation","Que voulez-vous publier ?","Publication","Story","Partagez des photos avec une légende","Photo ou direct disparaissant après 24 h","Aucun produit dans cette catégorie","Boutique","Vous","Afficher les libellés","Masquer les libellés","Copier le lien","WhatsApp","Autres applications","Libellés de la barre inférieure","Direct","Texte ou commentaire (facultatif)","* Les liens vidéo ordinaires sont refusés. Le lien doit être un direct.","Politique de confidentialité et conditions","Choisissez la langue de l'application","Abonnez-vous pour des avantages exclusifs sans publicité","S'abonner","Profitez des derniers jeux","Créer le compte et envoyer le lien d'activation","Lien d'activation envoyé","Nous avons envoyé un lien d'activation à :","Ouvrez votre e-mail, touchez le lien puis revenez à l'application.","Renvoyer le lien","Aller à la connexion","Activation du compte requise","Un lien d'activation a été envoyé à votre e-mail.","Ouvrez le lien puis touchez « J'ai activé mon compte ».","J'ai activé mon compte","Renvoyer le lien d'activation","Autorisation du badge brun","Modifier les nombres d'abonnés et d'abonnements","Retour au profil","Photo de couverture","Liens sociaux","Choisissez une plateforme...","Ajouter","Choisissez une plateforme, saisissez le nom puis Ajouter. Seules les plateformes ajoutées s'affichent.","Nom d'utilisateur ou lien","Bloquer les messages (masquer le bouton Message)","Réservé au badge brun","Modifier abonnés / abonnements","Pour modifier l'engagement, ouvrez la publication et touchez l'icône graphique 📊","Ce compte est privé. Suivez-le pour voir son contenu.","Images","Vidéo","Images (5 max.)","Choisir une vidéo","Formats pris en charge : MP4 (idéal), WebM, MOV","Choisir un PDF","PDF uniquement · jusqu'à 20 Mo","Texte / description","Confidentialité","Saisissez votre nom","Au moins 6 caractères","Écrivez une bio...","SAR","?post=xxxx, lien ou ID","?profile=nom, lien ou e-mail","SDK de stockage indisponible","Original","Vert","Saisissez l'e-mail","Saisissez l'e-mail et le mot de passe","Saisissez d'abord votre e-mail","Saisissez le lien du direct","Saisissez un lien de profil, un nom ou un e-mail","Saisissez le lien ou l'ID de la publication","Saisissez un lien d'image ou choisissez une image","Ajoutez une image à la story","Nombres d'abonnés personnalisés","Ajouter un commentaire...","Ajouter au panier","Icône personnalisée","Gérer les comptes et les nombres personnalisés","Paramètres de discussion","Fermer","Voir l'original","Créer un compte","Créer une publication","Rechercher un utilisateur...","Commencer à jouer","Récupérez d'abord un utilisateur","Choisissez d'abord un utilisateur","Choisissez un fichier PDF","Choisissez une publication dans la liste","Choisissez d'abord une plateforme","Choisir des images (","Importez une image depuis votre appareil :","Réponse Telegram invalide","Continuer","Nom d'utilisateur (sans @)","Commander","Ouvrez un profil et touchez « Message »","Par défaut","Saisissez le nom ou le lien","Écrivez quelque chose...","Écrivez un texte ou joignez une image, une vidéo ou un PDF","Nombres personnalisés","Les nombres personnalisés sont visibles par tous. Les commentaires fictifs ne sont pas interactifs.","Personnes épinglées","J'aime","Paramètres et aide","Nom","Nom complet","Profil introuvable","E-mail ou nom d'utilisateur","E-mail ou mot de passe incorrect.","Adresse e-mail invalide.","E-mail invalide","Vérification du compte","Traduction vide","Commentaires","Tout le monde","Qualité","5 images maximum","Répondre à","Page d'accueil","Collez un lien de publication ou de profil, ou saisissez l'ID / nom.","Arabe","Plus d'applications","Utilisateur introuvable","Partages","Vues","Fichier de plus de 700 Ko : activez Firebase Storage","Publication introuvable","Publication introuvable :","Médias bloqués par l'administration","Délai d'envoi dépassé","Délai d'envoi Telegram dépassé","Aucun","Profil ciblé :","Profil ciblé : —","Profil :","Brun / Propriétaire","Ignorer","Traduire","Se connecter","Mon application - Produits","Ces nombres apparaissent sur le profil. Les comptes fictifs de la liste ne sont pas cliquables.","Modifier l'engagement","Modifier les données utilisateur","Modifier l'engagement de la publication","Modifier :","Envoi impossible :","Connexion à Firebase impossible","Impossible de charger le fichier","Impossible d'ouvrir le compte, réessayez","Impossible de lire le fichier","Commentaire","Demander un examen","Auto","Terminé","Lien de réinitialisation envoyé.","Demande d'examen envoyée","Vérification retirée","Produit ajouté au panier","Lien d'activation renvoyé à votre e-mail.","Envoyé","Mis à jour","Ce compte est vérifié car il appartient à une organisation officielle.","Publié avec succès","Publié : disparaît après 24 heures","Photo de profil mise à jour","Couverture mise à jour","Déconnecté.","Connecté !","Votre compte est maintenant actif !","Ce compte est vérifié comme compte officiel du propriétaire.","Profil chargé :","Utilisateur chargé","Publication chargée","Commentaire supprimé","Story supprimée","Images bloquées","Chiffres d'engagement enregistrés","Nombres d'abonnés enregistrés :","Nombres personnalisés enregistrés","Données enregistrées","Engagement enregistré","Suspension levée","Débloqué","Nom d'utilisateur copié ✅","Lien copié","Publication publiée","Chargement...","Envoi en cours...","Récupération des publications...","Ouverture du fichier...","Veste d'hiver","Récupérer","Récupérer le profil","Récupérer la publication","Récupérer l'utilisateur","Image de plus de 5 Mo","Vidéo de plus de 200 Mo. Choisissez un fichier plus petit.","Fichier au-delà de la limite du bot Telegram (~50 Mo)","PDF trop volumineux (moins de 25–40 Mo de préférence)","Échec de la traduction, réessayez.","Erreur de chargement","Impossible de charger les notifications","Supprimer définitivement le compte","Supprimer définitivement le compte ?","Supprimer la discussion","Supprimer l'utilisateur","Compte vérifié","Votre compte est suspendu. Motif :","Mon compte","Enregistrer les nombres d'abonnés","Enregistrer l'engagement","Sac en cuir","À propos du retrait de la vérification","Se déconnecter","Confidentialité du profil","Erreur de vérification de confidentialité :","Erreur réseau","Erreur réseau pendant l'envoi Telegram","Erreur d'ajout du commentaire :","Erreur de suppression :","Erreur d'abonnement :","Erreur de publication :","Erreur de chargement des commentaires","Erreur de chargement des publications","Erreur de suppression du commentaire :","Erreur :","Fond de discussion","Or","Lien / ID de publication","Lien de profil / nom / e-mail","Lien du direct (YouTube Live / Twitch)","Lien de l'image","Lien de la couverture","Répondre","Nouvelle réponse à votre commentaire","Nouvelle réponse :","Vous a répondu :","En réponse à","Envoi du PDF...","Envoi des images...","Envoi des images... (","Envoi de la vidéo...","Montre","Motif de suspension :","Motif de l'examen :","stories expirées","Connectez-vous d'abord","Écouteurs sans fil","Politique de confidentialité","Partagez des photos avec une description","Regardez cette publication","Réseau du direct","Cours de médecine","Conditions d'utilisation","Une photo ou un direct disparaissant après 24 heures","Demande de vérification","Demandes d'examen","Abonnés affichés","Abonnements affichés","Désolé, cet utilisateur a désactivé les messages.","Le lien doit être un direct (contenant « live »).","Voir moins","Voir plus","Voir plus.","Voir plus...","Titre du message :","Non autorisé","Ouvrir","Ouvrir le lien","Échec du stockage","Échec du direct","Échec de getFile","Échec de l'envoi Telegram","Échec de Telegram","Échec de l'envoi du PDF vers Telegram","Échec de l'envoi de l'image","Échec de l'envoi de l'image :","Échec de l'envoi de la couverture :","Échec de l'envoi de la vidéo vers Telegram","Échec de l'envoi de l'image numéro","Impossible de lire la traduction","Lever la suspension","Chemise en coton","Livres de médecine","Le mot de passe doit contenir au moins 6 caractères","Mot de passe trop faible.","Ne plus afficher","Aucune notification pour l'instant","Aucun commentaire. Soyez le premier !","Aucune demande","Aucune publication","Aucune publication publique","Cet utilisateur n'a aucune publication","Aucun résultat","Ne suit personne pour l'instant","Vous ne pouvez pas vous suivre","Vous ne pouvez pas vous écrire","CLOUDFLARE_ACCOUNT_ID manquant","TELEGRAM_BOT_TOKEN manquant","Aucun abonné pour l'instant","Rien d'épinglé","Aucun utilisateur","Aucun fichier","Compte introuvable @","Aucun utilisateur trouvé avec ce nom.","E-mail pas encore vérifié. Ouvrez le lien et réessayez.","Le nombre de partages n'a pas été enregistré","Telegram n'a pas renvoyé de file_id","Panneau d'administration","Panneau du propriétaire","Pas maintenant","Et si vous offriez un café au développeur ?","Que voulez-vous publier ?","Propriétaire","Votre navigateur ne peut pas lire cette vidéo.","Arrêté","Violation des conditions","Assistant IA","Utilisateur","Partager","Partager le profil","Thème de l'application","Infos","Fichier PDF","Un excellent produit au meilleur prix et de grande qualité","Publication sans texte","Publication :","Publications de l'utilisateur","Mes publications","Délai du SDK dépassé","OK","Nouvelle publication","Texte du message :","Motif 1","Motif 2","Type de vérification","Smartphone","Cet e-mail est déjà utilisé. Essayez de vous connecter.","Ce compte est vérifié.","Cet utilisateur a désactivé les messages.","Réservé aux comptes avec badge brun","Réservé aux comptes propriétaires (badge brun).","Supprimer définitivement cette story ?","L'application vous plaît ?","Rose","Vous devez choisir une image","Vous devez vous connecter","Vous devez d'abord vous connecter","Veuillez choisir un fichier PDF","Veuillez choisir une vidéo valide","Veuillez d'abord vous connecter.","Veuillez remplir tous les champs","Vous ne pouvez modifier que vos publications","Découvrez ce qui se passe","Continuer sans compte","Vous avez déjà un compte ?","Afficher les menus","Masquer les menus","Connectez-vous pour interagir. Se connecter maintenant ?","Veuillez d'abord vous connecter","Médias masqués par la modération","Modifié","Plus","Annuler le repartage ?","Republier","Ajoutez un commentaire (facultatif)","Signaler la publication","Signaler cette publication","Saisissez les détails du signalement","Envoyer","Signalement envoyé","Cette publication vient d'un compte privé","a republié","Palestine","Choisir...","Afficher sur le profil","Masquer mon e-mail sur le profil","Petite icône à côté du badge","Retirer l'icône","Supprimer le compte","Supprimer définitivement votre compte ? Vos publications et stories seront effacées. Action irréversible.","Saisissez votre mot de passe pour confirmer","Compte supprimé","Impossible de supprimer le compte :","Badge communauté gay","En savoir plus","Texte du direct (facultatif)","Direct permanent (sans expiration)","Nom affiché à la place du vôtre","Image du cercle du direct","Saisissez un lien YouTube Live ou Twitch","Choisissez une image ou une vidéo","Effets désactivés","Effets activés","Fond d'écran de discussion","Ou choisissez votre photo","Image trop volumineuse","Publication indisponible","Ouvrir la publication","Envoyer dans la discussion","Envoyer à","Rechercher par nom","Cette publication ne peut pas être envoyée","Rechercher un utilisateur","Envoyé ✓","Vérification du contenu...","Vidéo illisible pour la vérification. Convertissez-la en MP4 (H.264) et réessayez","Vérification impossible. Vérifiez la connexion et réessayez","Envoi bloqué : contenu inapproprié","Flouter le contenu sensible","Pour les images et vidéos sensibles","Activé","Désactivé","Aucune publication des comptes suivis","Modifier la publication","La publication ne peut pas être vide","Épingler sur mon profil","Vous pouvez épingler 3 publications maximum","Épinglée sur votre profil","Télécharger","Supprimer la publication","Retirer des enregistrements","Ajouter aux enregistrements","Retiré","Enregistrer la vidéo sur l'appareil","Ce lien de direct n'est pas autorisé","Ce direct ne peut pas être lu ici : lien hors ligne ou serveur bloquant les autres sites.","Ouvrir le direct dans un nouvel onglet","Plein écran","Quitter","Lecture en boucle","Défilement auto","Touchez pour le son","Qualité indisponible pour cette vidéo","Impossible de lire cette vidéo","Défilement auto activé","Défilement auto désactivé","Qualité vidéo","Cette vidéo n'a qu'une seule qualité","Aucune vidéo pour l'instant","Ce contenu peut être sexuel ou politique","Désactiver dans les paramètres","Échec de la traduction, réessayez","Choisir des vidéos (5 max.)","Passage à","Vérifiez la connexion et réessayez","Session expirée. Reconnectez-vous","Retirer ce compte de l'appareil ?","Comptes","Ouvrir mon compte","Ajouter un compte","Comptes enregistrés sur l'appareil","Nom d'utilisateur d'entreprise","Envoyer le document à examiner","Choisissez un fichier de 10 Mo maximum","Demandes de noms d'entreprise","Les documents arrivent par e-mail. Vérifiez-les avant d'approuver.","Approuver @","Refuser @","Masqué sur votre profil pour votre sécurité. L'afficher peut vous mettre en danger dans certains pays. Activez-le seulement si vous êtes sûr.","Compte privé. Suivez-le et attendez l'approbation pour voir ses publications.","Demande envoyée","Demande d'abonnement envoyée","Demande annulée","Votre compte est maintenant privé","Votre compte est maintenant public","Type de compte","Demandes d'abonnement","Accepter","Refuser","Public : tout le monde voit vos publications","Privé : abonnés approuvés uniquement","Les personnes que vous contactez peuvent vous répondre.","Lecture auto dans la communauté","Lire les vidéos sans le son en défilant","Pour les comptes privés","Jouer maintenant","Jouer","Voir plus de commentaires","Impossible de charger les commentaires","","Modifier le compte","Vos informations, liens et confidentialité","Demander la vérification","Obtenez un badge vérifié","À propos du retrait du badge","Raisons et règles","Télécharger mes données","Un fichier TXT de vos données de profil","Autoriser le téléchargement de mes médias","Définitif, après confirmation","Clair, sombre, bleu","Cinq langues","Page de démarrage","Ce qui s'ouvre en premier","Afficher ou masquer","Effets des fêtes","Activer ou désactiver","Défilement auto des Clips","Passe à la vidéo suivante à la fin","Traduire les publications automatiquement","Dans la langue de l'application, avec l'original","Comptes enregistrés","Changer ou ajouter un compte","Propriétaire uniquement","Paramètres de la communauté","Paramètres de l'application","Pour vous","Vidéos","Republications","Interactions","Publications","Appuyez encore sur retour pour quitter","Effet de l’application pour tous","Automatique (selon la date)","Noël","Nouvel An","Ramadan","Aïd","Pâques","Cœurs","Étoiles","Ballons","Flouter cette publication","Retirer le flou","Bloquer les médias","Afficher les médias","Cinq langues","Activé pour les nouvelles publications (modifiable avant de publier)","Désactivé pour les nouvelles publications (modifiable avant de publier)","Voir l’original","En savoir plus."],"de":["Startseite","Community","Produkte","Spiele","Premium","Konto","Chats","Weitere Apps","Spendier mir einen Kaffee","Adminbereich","Einstellungen & Hilfe","Einstellungen","Mein Konto","App-Design","Alle","Elektronik","Kleidung","Zubehör","Beiträge werden geladen...","Noch keine Beiträge","Chatte mit Personen, denen du folgst","Noch keine Chats","Öffne ein Profil und tippe auf „Nachricht“","Nachricht schreiben...","Starte die Unterhaltung...","Bearbeiten","Folgen","Entfolgen","Nachricht","Follower","Folge ich","Beigetreten","Meine Beiträge","Anmelden","Registrieren","Abmelden","E-Mail","Passwort","Vollständiger Name","Benutzername","Bio","Website-URL","Profil-Privatsphäre","Öffentlich","Privat","Speichern","Willkommen","Melde dich an oder erstelle ein neues Konto.","Noch kein Konto?","Konto erstellen","Zurück","Passwort vergessen?","Benachrichtigungen","Nachrichten","Einsprüche","Keine Nachrichten","Keine Einsprüche","Beitrag erstellen","Bilder auswählen","Veröffentlichen","Abbrechen","Anheften","Lösen","Chat löschen","Benutzer löschen","Hintergrund ändern","Löschen","Wirklich löschen?","Gespeichert","Gelöscht","Angeheftet","Gelöst","Sprache","Bitte zuerst anmelden","Chat-Einstellungen","Hell","Dunkel","Blau","Verifizierungsantrag","Informationen","Datenschutzerklärung","Nutzungsbedingungen","Was möchtest du veröffentlichen?","Beitrag","Story","Fotos mit Beschreibung teilen","Foto oder Livestream verschwindet nach 24 Std.","Keine Produkte in dieser Kategorie","Shop","Du","Beschriftungen anzeigen","Beschriftungen ausblenden","Link kopieren","WhatsApp","Andere Apps","Beschriftungen der unteren Leiste","Live","Text oder Kommentar (optional)","* Normale Videolinks werden abgelehnt. Der Link muss ein Livestream sein.","Datenschutz und App-Bedingungen","Wähle die App-Sprache","Abonniere exklusive werbefreie Funktionen","Jetzt abonnieren","Genieße die neuesten Spiele","Konto erstellen und Aktivierungslink senden","Aktivierungslink gesendet","Wir haben einen Aktivierungslink gesendet an:","Öffne deine E-Mail, tippe auf den Link und kehre zur App zurück.","Link erneut senden","Zur Anmeldung","Kontoaktivierung erforderlich","Ein Aktivierungslink wurde an deine E-Mail gesendet.","Öffne den Link und tippe auf „Ich habe mein Konto aktiviert“.","Ich habe mein Konto aktiviert","Aktivierungslink erneut senden","Recht des braunen Abzeichens","Followerzahlen bearbeiten","Zurück zum Profil","Titelbild","Social-Media-Links","Plattform wählen...","Hinzufügen","Wähle eine Plattform, gib den Namen ein und tippe auf Hinzufügen. Nur hinzugefügte werden angezeigt.","Benutzername oder Link","Nachrichten blockieren (Nachricht-Button ausblenden)","Nur für das braune Abzeichen","Follower / Gefolgte bearbeiten","Zum Bearbeiten der Interaktionen öffne den Beitrag und tippe auf das Diagramm 📊","Dieses Konto ist privat. Folge ihm, um Inhalte zu sehen.","Bilder","Video","Bilder (max. 5)","Video auswählen","Unterstützte Formate: MP4 (empfohlen), WebM, MOV","PDF auswählen","Nur PDF · bis 20 MB","Text / Beschreibung","Privatsphäre","Gib deinen Namen ein","Mindestens 6 Zeichen","Schreibe eine Bio...","SAR","?post=xxxx, Link oder ID","?profile=Name, Link oder E-Mail","Speicher-SDK nicht verfügbar","Original","Grün","E-Mail eingeben","E-Mail und Passwort eingeben","Gib zuerst deine E-Mail ein","Stream-Link eingeben","Profillink, Benutzername oder E-Mail eingeben","Beitragslink oder ID eingeben","Bildlink eingeben oder Bild wählen","Füge ein Bild zur Story hinzu","Eigene Followerzahlen","Kommentar hinzufügen...","In den Warenkorb","Eigenes Symbol","Konten und eigene Zahlen verwalten","Chat-Einstellungen","Schließen","Original anzeigen","Konto erstellen","Beitrag erstellen","Benutzer suchen...","Jetzt spielen","Zuerst einen Benutzer abrufen","Zuerst einen Benutzer wählen","PDF-Datei wählen","Wähle einen Beitrag aus der Liste","Zuerst eine Plattform wählen","Bilder wählen (","Bild vom Gerät hochladen:","Ungültige Telegram-Antwort","Weiter","Benutzername (ohne @)","Jetzt bestellen","Öffne ein Profil und tippe auf „Nachricht“","Standard","Benutzername oder Link eingeben","Schreibe etwas...","Schreibe Text oder füge Bild, Video oder PDF an","Eigene Zahlen","Eigene Zahlen sind für alle sichtbar. Platzhalterkommentare sind nicht interaktiv.","Angeheftete Personen","Gefällt mir","Einstellungen & Hilfe","Name","Vollständiger Name","Profil nicht gefunden","E-Mail oder Benutzername","Falsche E-Mail oder falsches Passwort.","Ungültige E-Mail-Adresse.","Ungültige E-Mail","Kontoverifizierung","Leere Übersetzung","Kommentare","Alle","Qualität","Maximal 5 Bilder","Antwort an","Startseite","Füge einen Beitrags- oder Profillink ein oder gib ID / Namen ein.","Arabisch","Weitere Apps","Benutzer nicht gefunden","Geteilt","Aufrufe","Datei über 700 KB – aktiviere Firebase Storage","Beitrag nicht gefunden","Beitrag nicht gefunden:","Medien von der Verwaltung gesperrt","Zeitüberschreitung beim Hochladen","Zeitüberschreitung beim Telegram-Upload","Keine","Zielprofil:","Zielprofil: —","Profil:","Braun / Inhaber","Ignorieren","Übersetzen","Anmelden","Meine App – Produkte","Diese Zahlen erscheinen im Profil. Platzhalterkonten sind nicht anklickbar.","Interaktionen bearbeiten","Benutzerdaten bearbeiten","Beitragsinteraktionen bearbeiten","Bearbeiten:","Senden nicht möglich:","Keine Verbindung zu Firebase","Datei konnte nicht geladen werden","Konto konnte nicht geöffnet werden, versuche es erneut","Datei konnte nicht gelesen werden","Kommentar","Prüfung anfordern","Auto","Fertig","Link zum Zurücksetzen gesendet.","Prüfanfrage gesendet","Verifizierung entfernt","Produkt in den Warenkorb gelegt","Aktivierungslink erneut an deine E-Mail gesendet.","Gesendet","Aktualisiert","Dieses Konto ist verifiziert, weil es einer offiziellen Organisation gehört.","Erfolgreich veröffentlicht","Veröffentlicht – verschwindet nach 24 Stunden","Profilbild aktualisiert","Titelbild aktualisiert","Abgemeldet.","Angemeldet!","Dein Konto ist jetzt aktiv!","Dieses Konto ist als offizielles Inhaberkonto verifiziert.","Profil geladen:","Benutzer geladen","Beitrag geladen","Kommentar gelöscht","Story gelöscht","Bilder blockiert","Interaktionszahlen gespeichert","Followerzahlen gespeichert:","Eigene Zahlen gespeichert","Daten gespeichert","Interaktionen gespeichert","Sperre aufgehoben","Entsperrt","Benutzername kopiert ✅","Link kopiert","Beitrag veröffentlicht","Wird geladen...","Wird hochgeladen...","Beiträge werden abgerufen...","Datei wird geöffnet...","Winterjacke","Abrufen","Profil abrufen","Beitrag abrufen","Benutzer abrufen","Bild größer als 5 MB","Video über 200 MB. Nimm eine kleinere Datei.","Datei überschreitet das Telegram-Bot-Limit (~50 MB)","PDF zu groß (am besten unter 25–40 MB)","Übersetzung fehlgeschlagen, erneut versuchen.","Ladefehler","Benachrichtigungen konnten nicht geladen werden","Konto dauerhaft löschen","Konto dauerhaft löschen?","Chat löschen","Benutzer löschen","Verifiziertes Konto","Dein Konto ist gesperrt. Grund:","Mein Konto","Followerzahlen speichern","Interaktionen speichern","Ledertasche","Über das Entfernen der Verifizierung","Abmelden","Profil-Privatsphäre","Fehler bei der Datenschutzprüfung:","Netzwerkfehler","Netzwerkfehler beim Telegram-Upload","Fehler beim Kommentieren:","Fehler beim Löschen:","Fehler beim Folgen:","Fehler beim Veröffentlichen:","Fehler beim Laden der Kommentare","Fehler beim Laden der Beiträge","Fehler beim Löschen des Kommentars:","Fehler:","Chat-Hintergrund","Gold","Beitragslink / ID","Profillink / Name / E-Mail","Livestream-Link (YouTube Live / Twitch)","Bildlink","Titelbildlink","Antworten","Neue Antwort auf deinen Kommentar","Neue Antwort:","Hat dir geantwortet:","Antwort an","PDF wird hochgeladen...","Bilder werden hochgeladen...","Bilder werden hochgeladen... (","Video wird hochgeladen...","Armbanduhr","Sperrgrund:","Grund der Prüfung:","abgelaufene Storys","Zuerst anmelden","Kabellose Ohrhörer","Datenschutzerklärung","Fotos mit Beschreibung teilen","Sieh dir diesen Beitrag an","Stream-Netzwerk","Medizinkurse","Nutzungsbedingungen","Foto oder Livestream, der nach 24 Stunden verschwindet","Verifizierungsantrag","Prüfanfragen","Angezeigte Follower","Angezeigte Gefolgte","Dieser Benutzer hat Nachrichten deaktiviert.","Der Link muss ein Livestream sein (mit „live“).","Weniger anzeigen","Mehr anzeigen","Mehr anzeigen.","Mehr anzeigen...","Nachrichtentitel:","Nicht berechtigt","Öffnen","Link öffnen","Speichern fehlgeschlagen","Stream fehlgeschlagen","getFile fehlgeschlagen","Telegram-Upload fehlgeschlagen","Telegram fehlgeschlagen","PDF-Upload zu Telegram fehlgeschlagen","Bild-Upload fehlgeschlagen","Bild-Upload fehlgeschlagen:","Titelbild-Upload fehlgeschlagen:","Video-Upload zu Telegram fehlgeschlagen","Upload fehlgeschlagen bei Bild Nr.","Übersetzung nicht lesbar","Entsperren","Baumwollhemd","Medizinbücher","Das Passwort muss mindestens 6 Zeichen haben","Passwort zu schwach.","Nicht mehr anzeigen","Noch keine Benachrichtigungen","Noch keine Kommentare. Sei der Erste!","Keine Anfragen","Keine Beiträge","Keine öffentlichen Beiträge","Dieser Benutzer hat keine Beiträge","Keine Ergebnisse","Folgt noch niemandem","Du kannst dir nicht selbst folgen","Du kannst dir nicht selbst schreiben","CLOUDFLARE_ACCOUNT_ID fehlt","TELEGRAM_BOT_TOKEN fehlt","Noch keine Follower","Noch nichts angeheftet","Kein Benutzer","Keine Datei","Konto nicht gefunden @","Kein Benutzer mit diesem Namen gefunden.","E-Mail noch nicht bestätigt. Öffne den Link und versuche es erneut.","Anzahl der Teilungen wurde nicht gespeichert","Telegram hat keine file_id zurückgegeben","Adminbereich","Inhaberbereich","Nicht jetzt","Wie wäre es mit einem Kaffee für den Entwickler?","Was möchtest du posten?","Inhaber","Dein Browser kann dieses Video nicht abspielen.","Gestoppt","Verstoß gegen die Bedingungen","KI-Assistent","Benutzer","Teilen","Profil teilen","App-Design","Info","PDF-Datei","Ein tolles Produkt zum besten Preis und in hoher Qualität","Beitrag ohne Text","Beitrag:","Beiträge des Benutzers","Meine Beiträge","SDK-Zeitüberschreitung","OK","Neuer Beitrag","Nachrichtentext:","Muster 1","Muster 2","Verifizierungstyp","Smartphone","Diese E-Mail wird bereits verwendet. Melde dich an.","Dieses Konto ist verifiziert.","Dieser Benutzer hat Nachrichten deaktiviert.","Nur für Konten mit braunem Abzeichen","Nur für Inhaberkonten (braunes Abzeichen).","Diese Story dauerhaft löschen?","Gefällt dir die App?","Rosa","Du musst ein Bild wählen","Du musst dich anmelden","Du musst dich zuerst anmelden","Bitte wähle eine PDF-Datei","Bitte wähle ein gültiges Video","Bitte melde dich zuerst an.","Bitte fülle alle Felder aus","Du kannst nur eigene Beiträge bearbeiten","Sieh, was gerade passiert","Ohne Konto fortfahren","Hast du schon ein Konto?","Menüs anzeigen","Menüs ausblenden","Melde dich an, um zu interagieren. Jetzt anmelden?","Bitte zuerst anmelden","Medien von der Moderation ausgeblendet","Bearbeitet","Mehr","Repost rückgängig machen?","Reposten","Kommentar hinzufügen (optional)","Beitrag melden","Diesen Beitrag melden","Meldedetails eingeben","Senden","Meldung gesendet","Dieser Beitrag stammt von einem privaten Konto","hat repostet","Palästina","Wählen...","Im Profil anzeigen","Meine E-Mail im Profil ausblenden","Kleines Symbol neben dem Abzeichen","Symbol entfernen","Konto löschen","Konto dauerhaft löschen? Beiträge und Storys werden entfernt. Das ist endgültig.","Passwort zur Bestätigung eingeben","Konto gelöscht","Konto konnte nicht gelöscht werden:","Gay-Community-Abzeichen","Mehr erfahren","Live-Text (optional)","Dauer-Livestream (ohne 24-Std.-Ablauf)","Angezeigter Name statt deinem","Bild für den Live-Kreis","YouTube-Live- oder Twitch-Link eingeben","Bild oder Video wählen","Effekte aus","Effekte an","Chat-Hintergrundbild","Oder wähle ein eigenes Foto","Bild zu groß","Beitrag nicht verfügbar","Beitrag öffnen","Im Chat senden","Senden an","Nach Name suchen","Dieser Beitrag kann nicht gesendet werden","Benutzer suchen","Gesendet ✓","Inhalt wird geprüft...","Video konnte nicht geprüft werden. In MP4 (H.264) umwandeln und erneut versuchen","Prüfung nicht möglich. Verbindung prüfen und erneut versuchen","Upload blockiert: unangemessener Inhalt","Sensible Inhalte verwischen","Für sensible Bilder und Videos","An","Aus","Keine Beiträge von gefolgten Konten","Beitrag bearbeiten","Der Beitrag darf nicht leer sein","An mein Profil anheften","Du kannst höchstens 3 Beiträge anheften","An dein Profil angeheftet","Herunterladen","Beitrag löschen","Aus Gespeichert entfernen","Zu Gespeichert hinzufügen","Entfernt","Video auf dem Gerät speichern","Dieser Live-Link ist nicht erlaubt","Stream hier nicht abspielbar: Link offline oder Server blockiert andere Seiten.","Stream in neuem Tab öffnen","Vollbild","Beenden","Automatisch wiederholen","Automatisch scrollen","Für Ton tippen","Diese Qualität ist nicht verfügbar","Video kann nicht abgespielt werden","Auto-Scrollen an","Auto-Scrollen aus","Videoqualität","Dieses Video hat nur eine Qualität","Noch keine Videos","Dieser Inhalt kann sexuell oder politisch sein","In den Einstellungen ausschalten","Übersetzung fehlgeschlagen, erneut versuchen","Videos wählen (max. 5)","Wechsel zu","Verbindung prüfen und erneut versuchen","Sitzung abgelaufen. Bitte erneut anmelden","Dieses Konto vom Gerät entfernen?","Konten","Mein Konto öffnen","Konto hinzufügen","Auf diesem Gerät gespeicherte Konten","Firmen-Benutzername","Dokument zur Prüfung senden","Datei bis 10 MB wählen","Anfragen für Firmennamen","Dokumente kommen per E-Mail. Vor der Freigabe prüfen.","Genehmigen @","Ablehnen @","Zu deiner Sicherheit im Profil verborgen. In manchen Ländern kann die Anzeige gefährlich sein. Nur aktivieren, wenn du sicher bist.","Privates Konto. Folge ihm und warte auf Freigabe.","Angefragt","Folgeanfrage gesendet","Anfrage zurückgezogen","Dein Konto ist jetzt privat","Dein Konto ist jetzt öffentlich","Kontotyp","Folgeanfragen","Annehmen","Ablehnen","Öffentlich: Alle sehen deine Beiträge","Privat: nur bestätigte Follower","Personen, die du anschreibst, können antworten.","Autoplay in der Community","Videos beim Scrollen stumm abspielen","Für private Konten","Jetzt spielen","Spielen","Mehr Kommentare anzeigen","Kommentare konnten nicht geladen werden","' + sb + '","Konto bearbeiten","Deine Daten, Links und Privatsphäre","Verifizierung beantragen","Verifizierungsabzeichen erhalten","Über das Entfernen des Abzeichens","Gründe und Regeln","Meine Daten herunterladen","TXT-Datei deiner Profildaten","Download meiner Medien erlauben","Endgültig, nach Bestätigung","Hell, dunkel, blau","Fünf Sprachen","Startseite beim Öffnen","Was zuerst geöffnet wird","Anzeigen oder ausblenden","Anlass-Effekte","Ein- oder ausschalten","Clips automatisch scrollen","Weiter zum nächsten Video am Ende","Beiträge automatisch übersetzen","In die App-Sprache, mit Original","Gespeicherte Konten","Konto wechseln oder hinzufügen","Nur für den Inhaber","Community-Einstellungen","App-Einstellungen","Für dich","Videos","Reposts","Interagiert","Beiträge","Zum Beenden erneut Zurück drücken","App-Effekt für alle","Automatisch (nach Datum)","Weihnachten","Neujahr","Ramadan","Eid","Ostern","Herzen","Sterne","Luftballons","Diesen Beitrag verwischen","Unschärfe entfernen","Medien sperren","Medien anzeigen","Fünf Sprachen","An für neue Beiträge (vor dem Posten änderbar)","Aus für neue Beiträge (vor dem Posten änderbar)","Original anzeigen","Mehr erfahren."],"es":["Inicio","Comunidad","Productos","Juegos","Premium","Cuenta","Chats","Más aplicaciones","Invítame a un café","Panel de administración","Ajustes y ayuda","Ajustes","Mi cuenta","Tema de la aplicación","Todo","Electrónica","Ropa","Accesorios","Cargando publicaciones...","Aún no hay publicaciones","Chatea con las personas que sigues","Aún no hay chats","Abre un perfil y toca «Mensaje»","Escribe un mensaje...","Empieza la conversación...","Editar","Seguir","Dejar de seguir","Mensaje","Seguidores","Siguiendo","Se unió","Mis publicaciones","Iniciar sesión","Registrarse","Cerrar sesión","Correo","Contraseña","Nombre completo","Usuario","Biografía","URL del sitio web","Privacidad del perfil","Público","Privado","Guardar","Bienvenido","Inicia sesión o crea una cuenta nueva.","¿No tienes cuenta?","Crear cuenta","Atrás","¿Olvidaste la contraseña?","Notificaciones","Mensajes","Apelaciones","No hay mensajes","No hay apelaciones","Crear publicación","Elegir imágenes","Publicar","Cancelar","Fijar","Desfijar","Eliminar chat","Eliminar usuario","Cambiar fondo","Eliminar","¿Seguro que quieres eliminar?","Guardado","Eliminado","Fijado","Desfijado","Idioma","Inicia sesión primero","Ajustes del chat","Claro","Oscuro","Azul","Solicitud de verificación","Información","Política de privacidad","Términos del servicio","¿Qué quieres publicar?","Publicación","Historia","Comparte fotos con descripción","Foto o directo que desaparece tras 24 h","No hay productos en esta categoría","Tienda","Tú","Mostrar etiquetas","Ocultar etiquetas","Copiar enlace","WhatsApp","Otras aplicaciones","Etiquetas de la barra inferior","En directo","Texto o comentario (opcional)","* Los enlaces de vídeo normales se rechazan. Debe ser un directo.","Política de privacidad y términos","Elige el idioma de la aplicación","Suscríbete para funciones exclusivas sin anuncios","Suscribirse","Disfruta de los últimos juegos","Crear cuenta y enviar enlace de activación","Enlace de activación enviado","Enviamos un enlace de activación a:","Abre tu correo, toca el enlace y vuelve a la app.","Reenviar enlace","Ir a iniciar sesión","Se requiere activar la cuenta","Se envió un enlace de activación a tu correo.","Abre el enlace y toca «Activé mi cuenta».","Activé mi cuenta","Reenviar enlace de activación","Permiso de insignia marrón","Editar número de seguidores y seguidos","Volver al perfil","Foto de portada","Redes sociales","Elige una plataforma...","Añadir","Elige una plataforma, escribe el usuario y Añadir. Solo aparecen las añadidas.","Usuario o enlace","Bloquear mensajes (ocultar botón Mensaje)","Solo para la insignia marrón","Editar seguidores / seguidos","Para editar la interacción, abre la publicación y toca el gráfico 📊","Esta cuenta es privada. Síguela para ver su contenido.","Imágenes","Vídeo","Imágenes (máx. 5)","Elegir un vídeo","Formatos: MP4 (mejor), WebM, MOV","Elegir un PDF","Solo PDF · hasta 20 MB","Texto / descripción","Privacidad","Escribe tu nombre","Al menos 6 caracteres","Escribe una biografía...","SAR","?post=xxxx, enlace o ID","?profile=usuario, enlace o correo","SDK de almacenamiento no disponible","Original","Verde","Escribe el correo","Escribe correo y contraseña","Escribe primero tu correo","Escribe el enlace del directo","Escribe enlace de perfil, usuario o correo","Escribe el enlace o ID de la publicación","Escribe un enlace de imagen o elige una","Añade una imagen a la historia","Cifras de seguidores personalizadas","Añade un comentario...","Añadir al carrito","Icono personalizado","Gestionar cuentas y cifras personalizadas","Ajustes del chat","Cerrar","Ver original","Crear cuenta","Crear publicación","Buscar usuario...","Empezar a jugar","Primero obtén un usuario","Elige primero un usuario","Elige un archivo PDF","Elige una publicación de la lista","Elige primero una plataforma","Elegir imágenes (","Sube una imagen desde tu dispositivo:","Respuesta de Telegram no válida","Continuar","Usuario (sin @)","Pedir ahora","Abre un perfil y toca «Mensaje»","Predeterminado","Escribe el usuario o enlace","Escribe algo...","Escribe texto o adjunta imagen, vídeo o PDF","Cifras personalizadas","Las cifras personalizadas son visibles para todos. Los comentarios de relleno no son interactivos.","Personas fijadas","Me gusta","Ajustes y ayuda","Nombre","Nombre completo","Perfil no encontrado","Correo o usuario","Correo o contraseña incorrectos.","Dirección de correo no válida.","Correo no válido","Verificación de cuenta","Traducción vacía","Comentarios","Todos","Calidad","Máximo 5 imágenes","Responder a","Página de inicio","Pega un enlace de publicación o perfil, o escribe el ID / usuario.","Árabe","Más aplicaciones","Usuario no encontrado","Compartidos","Vistas","Archivo de más de 700 KB: activa Firebase Storage","Publicación no encontrada","Publicación no encontrada:","Contenido bloqueado por la administración","Se agotó el tiempo de subida","Se agotó el tiempo de subida a Telegram","Ninguno","Perfil objetivo:","Perfil objetivo: —","Perfil:","Marrón / Propietario","Ignorar","Traducir","Iniciar sesión","Mi app - Productos","Estas cifras aparecen en el perfil. Las cuentas de relleno no se pueden pulsar.","Editar interacción","Editar datos del usuario","Editar interacción de la publicación","Editar:","No se pudo enviar:","No se pudo conectar con Firebase","No se pudo cargar el archivo","No se pudo abrir la cuenta, inténtalo de nuevo","No se pudo leer el archivo","Comentario","Solicitar revisión","Auto","Hecho","Enlace de restablecimiento enviado.","Solicitud de revisión enviada","Verificación eliminada","Producto añadido al carrito","Enlace de activación reenviado a tu correo.","Enviado","Actualizado","Esta cuenta está verificada porque pertenece a una organización oficial.","Publicado correctamente","Publicado: desaparece tras 24 horas","Foto de perfil actualizada","Portada actualizada","Sesión cerrada.","¡Sesión iniciada!","¡Tu cuenta ya está activa!","Esta cuenta está verificada como cuenta oficial del propietario.","Perfil cargado:","Usuario cargado","Publicación cargada","Comentario eliminado","Historia eliminada","Imágenes bloqueadas","Cifras de interacción guardadas","Cifras de seguidores guardadas:","Cifras personalizadas guardadas","Datos guardados","Interacción guardada","Suspensión levantada","Desbloqueado","Usuario copiado ✅","Enlace copiado","Publicación publicada","Cargando...","Subiendo...","Obteniendo publicaciones...","Abriendo archivo...","Chaqueta de invierno","Obtener","Obtener perfil","Obtener publicación","Obtener usuario","La imagen supera 5 MB","El vídeo supera 200 MB. Usa un archivo menor.","El archivo supera el límite del bot de Telegram (~50 MB)","PDF demasiado grande (mejor menos de 25–40 MB)","Falló la traducción, inténtalo de nuevo.","Error de carga","No se pudieron cargar las notificaciones","Eliminar cuenta definitivamente","¿Eliminar la cuenta definitivamente?","Eliminar chat","Eliminar usuario","Cuenta verificada","Tu cuenta está suspendida. Motivo:","Mi cuenta","Guardar cifras de seguidores","Guardar interacción","Bolso de cuero","Sobre la retirada de la verificación","Cerrar sesión","Privacidad del perfil","Error al comprobar la privacidad:","Error de red","Error de red al subir a Telegram","Error al añadir comentario:","Error al eliminar:","Error al seguir:","Error al publicar:","Error al cargar comentarios","Error al cargar publicaciones","Error al eliminar comentario:","Error:","Fondo del chat","Dorado","Enlace / ID de publicación","Enlace de perfil / usuario / correo","Enlace del directo (YouTube Live / Twitch)","Enlace de imagen","Enlace de portada","Responder","Nueva respuesta a tu comentario","Nueva respuesta:","Te respondió:","Respondiendo a","Subiendo PDF...","Subiendo imágenes...","Subiendo imágenes... (","Subiendo vídeo...","Reloj","Motivo de suspensión:","Motivo de la revisión:","historias caducadas","Inicia sesión primero","Auriculares inalámbricos","Política de privacidad","Comparte fotos con descripción","Mira esta publicación","Red de transmisión","Clases de medicina","Términos del servicio","Una foto o directo que desaparece tras 24 horas","Solicitud de verificación","Solicitudes de revisión","Seguidores mostrados","Seguidos mostrados","Este usuario ha desactivado los mensajes.","El enlace debe ser un directo (con «live»).","Ver menos","Ver más","Ver más.","Ver más...","Título del mensaje:","No autorizado","Abrir","Abrir enlace","Falló el almacenamiento","Falló la transmisión","Falló getFile","Falló la subida a Telegram","Falló Telegram","Falló la subida del PDF a Telegram","Falló la subida de imagen","Falló la subida de imagen:","Falló la subida de portada:","Falló la subida del vídeo a Telegram","Falló la subida de la imagen número","No se pudo leer la traducción","Quitar suspensión","Camisa de algodón","Libros de medicina","La contraseña debe tener al menos 6 caracteres","Contraseña demasiado débil.","No volver a mostrar","Aún no hay notificaciones","Aún no hay comentarios. ¡Sé el primero!","No hay solicitudes","No hay publicaciones","No hay publicaciones públicas","Este usuario no tiene publicaciones","Sin resultados","Aún no sigue a nadie","No puedes seguirte a ti mismo","No puedes escribirte a ti mismo","Falta CLOUDFLARE_ACCOUNT_ID","Falta TELEGRAM_BOT_TOKEN","Aún no hay seguidores","Nada fijado todavía","Sin usuario","Sin archivo","Cuenta no encontrada @","No se encontró ningún usuario con ese nombre.","Correo aún sin verificar. Abre el enlace e inténtalo de nuevo.","No se guardó el número de compartidos","Telegram no devolvió file_id","Panel de administración","Panel del propietario","Ahora no","¿Y si invitas un café al desarrollador?","¿Qué quieres publicar?","Propietario","Tu navegador no puede reproducir este vídeo.","Detenido","Infracción de los términos","Asistente de IA","Usuario","Compartir","Compartir perfil","Tema de la aplicación","Información","Archivo PDF","Un gran producto al mejor precio y con alta calidad","Publicación sin texto","Publicación:","Publicaciones del usuario","Mis publicaciones","Tiempo de espera del SDK","Aceptar","Nueva publicación","Texto del mensaje:","Patrón 1","Patrón 2","Tipo de verificación","Teléfono","Este correo ya está en uso. Intenta iniciar sesión.","Esta cuenta está verificada.","Este usuario ha desactivado los mensajes.","Solo para cuentas con insignia marrón","Solo para cuentas propietarias (insignia marrón).","¿Eliminar esta historia definitivamente?","¿Te gusta la aplicación?","Rosa","Debes elegir una imagen","Debes iniciar sesión","Primero debes iniciar sesión","Elige un archivo PDF","Elige un vídeo válido","Inicia sesión primero.","Rellena todos los campos","Solo puedes editar tus publicaciones","Mira lo que está pasando","Continuar sin cuenta","¿Ya tienes cuenta?","Mostrar menús","Ocultar menús","Inicia sesión para interactuar. ¿Hacerlo ahora?","Inicia sesión primero","Contenido oculto por moderación","Editado","Más","¿Deshacer repost?","Repostear","Añade un comentario (opcional)","Denunciar publicación","Denunciar esta publicación","Escribe los detalles de la denuncia","Enviar","Denuncia enviada","Esta publicación es de una cuenta privada","reposteó","Palestina","Elegir...","Mostrar en el perfil","Ocultar mi correo en el perfil","Icono pequeño junto a la insignia","Quitar icono","Eliminar cuenta","¿Eliminar tu cuenta para siempre? Se borrarán tus publicaciones e historias. No se puede deshacer.","Escribe tu contraseña para confirmar","Cuenta eliminada","No se pudo eliminar la cuenta:","Insignia de la comunidad gay","Más información","Texto del directo (opcional)","Directo permanente (sin caducar)","Nombre mostrado en lugar del tuyo","Imagen del círculo en directo","Escribe un enlace de YouTube Live o Twitch","Elige una imagen o un vídeo","Efectos desactivados","Efectos activados","Fondo del chat","O elige tu propia foto","Imagen demasiado grande","Publicación no disponible","Abrir publicación","Enviar al chat","Enviar a","Buscar por nombre","Esta publicación no se puede enviar","Buscar usuario","Enviado ✓","Comprobando contenido...","No se pudo leer el vídeo. Conviértelo a MP4 (H.264) e inténtalo de nuevo","No se pudo comprobar. Revisa la conexión e inténtalo de nuevo","Subida bloqueada: contenido inapropiado","Difuminar contenido sensible","Para imágenes y vídeos sensibles","Activado","Desactivado","No hay publicaciones de cuentas que sigues","Editar publicación","La publicación no puede estar vacía","Fijar en mi perfil","Puedes fijar hasta 3 publicaciones","Fijada en tu perfil","Descargar","Eliminar publicación","Quitar de guardados","Añadir a guardados","Quitado","Guardar vídeo en el dispositivo","Este enlace en directo no está permitido","No se puede reproducir aquí: enlace caído o el servidor bloquea otros sitios.","Abrir directo en una pestaña nueva","Pantalla completa","Salir","Repetir automáticamente","Desplazamiento automático","Toca para activar sonido","Calidad no disponible para este vídeo","No se pudo reproducir el vídeo","Desplazamiento automático activado","Desplazamiento automático desactivado","Calidad de vídeo","Este vídeo solo tiene una calidad","Aún no hay vídeos","Este contenido puede ser sexual o político","Desactivar en ajustes","Falló la traducción, inténtalo de nuevo","Elegir vídeos (máx. 5)","Cambiando a","Revisa la conexión e inténtalo de nuevo","La sesión caducó. Inicia sesión de nuevo","¿Quitar esta cuenta del dispositivo?","Cuentas","Abrir mi cuenta","Añadir cuenta","Cuentas guardadas en el dispositivo","Usuario de empresa","Enviar documento a revisión","Elige un archivo de hasta 10 MB","Solicitudes de usuarios de empresa","Los documentos llegan por correo. Revísalos antes de aprobar.","Aprobar @","Rechazar @","Oculto en tu perfil por tu seguridad. Mostrarlo puede ponerte en riesgo en algunos países. Actívalo solo si estás seguro.","Cuenta privada. Síguela y espera la aprobación para ver sus publicaciones.","Solicitado","Solicitud de seguimiento enviada","Solicitud cancelada","Tu cuenta ahora es privada","Tu cuenta ahora es pública","Tipo de cuenta","Solicitudes de seguimiento","Aceptar","Rechazar","Pública: todos ven tus publicaciones","Privada: solo seguidores aprobados","Las personas a quienes escribes pueden responderte.","Reproducción automática en la comunidad","Reproducir vídeos sin sonido al desplazarte","Para cuentas privadas","Jugar ahora","Jugar","Ver más comentarios","No se pudieron cargar los comentarios","' + sb + '","Editar cuenta","Tus datos, enlaces y privacidad","Solicitar verificación","Consigue una insignia verificada","Sobre la retirada de la insignia","Motivos y normas","Descargar mis datos","Un archivo TXT con los datos de tu perfil","Permitir descargar mi contenido","Permanente, pide confirmación","Claro, oscuro, azul","Cinco idiomas","Página inicial","Lo primero que se abre","Mostrar u ocultar","Efectos de celebraciones","Activar o desactivar","Desplazamiento automático de Clips","Pasa al siguiente vídeo al terminar","Traducir publicaciones automáticamente","Al idioma de la app, con opción de ver el original","Cuentas guardadas","Cambiar o añadir cuenta","Solo el propietario","Ajustes de la comunidad","Ajustes de la aplicación","Para ti","Vídeos","Reposts","Interacciones","Publicaciones","Pulsa atrás otra vez para salir","Efecto de la app para todos","Automático (según la fecha)","Navidad","Año Nuevo","Ramadán","Eid","Pascua","Corazones","Estrellas","Globos","Difuminar esta publicación","Quitar difuminado","Bloquear contenido","Mostrar contenido","Cinco idiomas","Activado para nuevas publicaciones (se puede cambiar antes de publicar)","Desactivado para nuevas publicaciones (se puede cambiar antes de publicar)","Ver original","Más información."]};</script>
+<style>
+/* ===== v10 ===== */
+/* التمرير داخل Clips لا يحرّك الصفحة التي خلفه */
+html:has(body.zx-reels-open), body.zx-reels-open { overflow: hidden !important; overscroll-behavior: none; }
+#zxReels { overscroll-behavior: contain; }
+#zxReels .zx-reel > video { touch-action: none; }
+#zxReels .post-caption.zx-open { overscroll-behavior: contain; touch-action: pan-y; }
+/* من أيقونة Clips في الأسفل لا يظهر سهم الرجوع */
+body.zx-clips-nav #zxReelsClose { display: none !important; }
+/* تشويش خفيف للمقاطع: نصغّر المقطع ثم نكبّره، وهو أسرع كثيراً من blur الكبير */
+html body.zx-blur-on #zxReels .zx-reel.zx-sensitive > video { position: absolute !important; inset: auto !important; left: 43.75% !important; top: 43.75% !important; width: 12.5% !important; height: 12.5% !important; object-fit: cover !important; transform: scale(8) !important; filter: blur(4px) !important; transition: opacity .15s !important; }
+html body.zx-blur-on #zxDetail .zx-sensitive .zx-inline video { width: 12.5% !important; height: auto !important; aspect-ratio: 1; object-fit: cover; transform: scale(8); transform-origin: 0 0; filter: blur(4px) !important; max-height: none !important; }
+html body.zx-blur-on #zxDetail .zx-sensitive .zx-inline { aspect-ratio: 1; max-height: 70vh; width: 100%; overflow: hidden; }
+/* مشغل صفحة المنشور */
+#zxDetail .zx-inline { position: relative; background: #000; border-radius: 14px; overflow: hidden; }
+#zxDetail .zx-inline video { display: block; border-radius: 0; cursor: pointer; min-height: 200px; }
+.zx-pbar { position: relative; z-index: 4; padding: 2px 8px !important; background: #000; }
+/* ترجمة النبذة */
+.zx-biotr { display: block; background: none; border: 0; color: var(--tab-active-color); font: bold 12px inherit; padding: 2px 0 6px; cursor: pointer; }
+.zx-biotr[hidden] { display: none; }
+.language-buttons, #settingsPage .post-privacy-toggle, .zx-pick .post-privacy-toggle { flex-wrap: wrap; }
+.language-buttons button { margin-bottom: 4px; }
+#langBtnAr ~ button, #langBtnAr { min-width: 90px; }
+</style>
+<script>
+(function(){
+var Z = window.zx;
+var $ = function(id){ return document.getElementById(id); };
+var en = function(){ return localStorage.getItem('lang') === 'en'; };
+var tx = function(a, b){ return en() ? b : a; };
+var arr = function(a){ return Array.isArray(a) ? a : []; };
+function el(h){ var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+function shown(n){ if (!n) return false; var s = getComputedStyle(n); return s.display !== 'none' && s.visibility !== 'hidden' && n.getClientRects().length > 0; }
+
+/* ---------- صور الصفحة الرئيسية بعد الرجوع إليها ---------- */
+function fixCarousel(){
+  var c = document.querySelector('#homePage .carousel'); if (!c || !window.Flickity) return;
+  var f = Flickity.data(c); if (!f) return;
+  f.resize(); f.reposition(); if (f.playPlayer) f.playPlayer();
+}
+
+/* ---------- زر الرجوع في الهاتف يرجع داخل التطبيق ---------- */
+var stack = [], going = false, exitAsked = 0;
+var _switch = window.switchTab;
+window.switchTab = function(id){
+  var from = currentPage, r = _switch.apply(this, arguments);
+  if (!going) {
+    if (id === 'homePage') stack = [];
+    else if (from && from !== id && from !== 'chatRoomPage') { stack.push(from); if (stack.length > 12) stack.shift(); }
+  }
+  if (id === 'homePage') { setTimeout(fixCarousel, 60); setTimeout(fixCarousel, 450); }
+  return r;
+};
+function hide(n){ n.style.display = 'none'; }
+// طبقات مفتوحة فوق الصفحة، من الأعلى إلى الأسفل: [موجودة؟، كيف تُغلق]
+function layers(){
+  var out = [];
+  function add(n, close){ if (n) out.push(close || function(){ hide(n); }); }
+  function disp(id, close){ var n = $(id); if (shown(n)) add(n, close); }
+  [].slice.call(document.querySelectorAll('.zx-modal')).reverse().forEach(function(n){ add(n, function(){ n.remove(); }); });
+  disp('profileImageModal', closeProfileImageModal);
+  if ($('badgeVerifyModal') && $('badgeVerifyModal').classList.contains('active')) out.push(closeBadgeVerifyModal);
+  if ($('shareSheet') && $('shareSheet').classList.contains('active')) out.push(closeShareSheet);
+  if (!$('zxDetail')) disp('commentsSheet', closeCommentsSheet);
+  disp('imageViewer', closeImageViewer);
+  disp('storyViewer', closeStoryViewer);
+  document.querySelectorAll('.product-modal.show').forEach(function(n){ add(n, function(){ if (n.id === 'productModal') closeProductModal(); else n.classList.remove('show'); }); });
+  document.querySelectorAll('.modal, #postActionSheet').forEach(function(n){ if (shown(n) && n.id !== 'badgeVerifyModal' && getComputedStyle(n).opacity !== '0') add(n); });
+  if ($('zxReels')) out.push(function(){ var x = document.querySelector('#zxReels .zx-unrotate'); if (x && !x.hidden) x.click(); else zxCloseReels(); });
+  if ($('zxDetail')) out.push(function(){ Z.closeDetail(); });
+  if ($('sidebar') && $('sidebar').classList.contains('active')) out.push(function(){ $('sidebar').classList.remove('active'); $('sidebar-overlay').classList.remove('active'); });
+  if (shown($('communityGate'))) out.push(function(){ hide($('communityGate')); });
+  return out;
+}
+function subView(){
+  if (currentPage !== 'accountPage') return null;
+  if (shown($('profileEditForm'))) return showProfileView;
+  if (!currentUserKey && !shown($('authChoiceScreen')) && ['loginForm', 'registerForm'].some(function(i){ return shown($(i)); })) return showAuthChoice;
+  return null;
+}
+function depth(){ return layers().length + (subView() ? 1 : 0) + (currentPage === 'homePage' ? 0 : Math.max(1, stack.length)); }
+function goBack(){
+  var open = layers(); if (open.length) { open[0](); return true; }
+  var sub = subView(); if (sub) { sub(); return true; }
+  if (currentPage !== 'homePage') {
+    var prev = stack.pop(); while (prev === currentPage) prev = stack.pop();
+    going = true;
+    try { if (currentPage === 'chatRoomPage') closeChatRoom(); else switchTab(prev || 'homePage'); }
+    finally { going = false; }
+    return true;
+  }
+  return false;
+}
+window.zxGoBack = goBack;
+function level(){ return (history.state && history.state.zxG) || 0; }
+// المتصفح يحترم خطوات الرجوع التي تُضاف بعد لمسة من المستخدم فقط
+function guard(){ var n = level(); if (n < Math.min(12, Math.max(1, depth()))) history.pushState({ zxG: n + 1 }, ''); }
+history.replaceState({ zxG: 0 }, '');
+['click', 'touchend'].forEach(function(n){ window.addEventListener(n, function(){ setTimeout(guard, 0); }, true); });
+var draining = false;
+window.addEventListener('popstate', function(){
+  if (draining) { if (level()) return history.back(); draining = false; return say(); }
+  if (goBack()) { if (!level() && depth()) history.pushState({ zxG: 1 }, ''); return; }
+  if (level()) { draining = true; return history.back(); }
+  say();
+});
+function say(){ if (Date.now() - exitAsked > 2500 && window.toast) { exitAsked = Date.now(); toast(tx('اضغط رجوع مرة أخرى للخروج', 'Press back again to exit')); } }
+
+/* ---------- علامة المجتمع: صاحبها يراها زرقاء في ملفه فقط ---------- */
+function selfBadge(img){
+  if (!img) return;
+  var own = img.id === 'pvBadgeIcon' || (!!currentUserKey && currentViewingProfileKey === currentUserKey);
+  if (own && img.getAttribute('src') === EXTRA_BADGE_URL) img.setAttribute('src', badgeSrc('normal'));
+}
+['pvBadgeIcon', 'pubBadgeIcon'].forEach(function(id){
+  var img = $(id); if (!img) return;
+  new MutationObserver(function(){ selfBadge(img); }).observe(img, { attributes: true, attributeFilter: ['src'] }); selfBadge(img);
+});
+
+/* ---------- ترجمة نبذة الحساب ---------- */
+['pvBio', 'pubBio'].forEach(function(id){
+  var bio = $(id); if (!bio) return;
+  var btn = el('<button type="button" class="zx-biotr" hidden></button>'); bio.after(btn);
+  var original = '', mine = null, on = false, token = 0;
+  function label(){ btn.innerHTML = '<i class="fas fa-language"></i> ' + (on ? tx('عرض الأصل', 'Show original') : tx('ترجمة', 'Translate')); }
+  function put(s){ mine = s; bio.textContent = s; bio.dir = 'auto'; }
+  async function show(want, silent){
+    var t = token; btn.disabled = true;
+    try { var r = want ? await zxTr(original) : { out: original }; if (t !== token) return; on = want; put(r.out); }
+    catch(e){ if (!silent) alert(tx('تعذرت الترجمة، حاول مرة أخرى', 'Translation failed, try again')); }
+    finally { btn.disabled = false; label(); }
+  }
+  async function fresh(){
+    var t = ++token; on = false; btn.hidden = true; btn.disabled = false;
+    var kind = zxForeign(original); if (!kind) return;
+    var auto = store('autoTranslate') !== 'off';
+    if (kind === 'check') { try { var r = await zxTr(original); if (t !== token || r.src === zxLang()) return; } catch(e){ return; } }
+    btn.hidden = false; label(); if (auto) show(true, true);
+  }
+  btn.onclick = function(){ show(!on); };
+  new MutationObserver(function(){ var now = bio.textContent; if (now === mine) return; original = now; mine = null; fresh(); }).observe(bio, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('app-language', function(){ setTimeout(function(){ if (mine !== null) put(original); fresh(); }, 80); });
+  original = bio.textContent; if (original) setTimeout(fresh, 800);
+});
+// بعد تغيير اللغة نعيد تجهيز زر الترجمة للمنشورات المعروضة
+window.addEventListener('app-language', function(){ setTimeout(function(){
+  document.querySelectorAll('.post-card[data-zx-id]').forEach(function(c){
+    var p = Z.posts[c.dataset.zxId], cap = c.querySelector('.post-caption'); if (!p || !cap || !p.caption || !window.zxCaption) return;
+    cap.innerHTML = linkifyMentions(p.caption); zxCaption(c, p);
+  });
+}, 60); });
+
+/* ---------- المحتوى السياسي: يُشوَّش حسب كلمات النص، ويمكن للمالك التحكم ---------- */
+var WORDS = {};
+('سياسه سياسي سياسيه سياسيا سياسيون انتخاب انتخابات انتخابيه برلمان برلماني حكومه حكومي مظاهرات مظاهره متظاهرين ثوره انقلاب احتلال معارضه استفتاء ديكتاتور رءاسه الرءاسه الرءيس نتنياهو ترامب السيسي اباحي اباحيه سكس ' +
+ 'politics political politician election elections government parliament protest protests revolution president coup referendum porn porno xxx nsfw sex ' +
+ 'politique politiques élection élections gouvernement parlement manifestation manifestations révolution président ' +
+ 'politik politisch politische wahl wahlen regierung demonstration revolution präsident ' +
+ 'política politica político politico elección elecciones gobierno parlamento protesta protestas revolución presidente').split(' ').forEach(function(w){ WORDS[norm(w)] = 1; });
+function norm(w){ return w.toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ئ/g, 'ء'); }
+window.zxPolitical = function(text){
+  return String(text || '').replace(/https?:\/\/\S+/g, ' ').split(/[^A-Za-zÀ-ÿء-يً-ْ]+/).some(function(w){
+    if (!w) return false; w = norm(w);
+    if (WORDS[w]) return true;
+    var s = w.replace(/^(و|ف|ب|ل)?(ال|لل)/, ''); return s !== w && !!WORDS[s];
+  });
+};
+window.zxMarkSensitive = function(p){
+  if (!p) return p;
+  if (p.sensitiveOff) p.sensitive = false;
+  else if (!p.sensitive && p.mediaType !== 'text' && p.mediaType !== 'pdf' && (p.mediaUrl || p.mediaUrls || p.imageUrl || p.videoUrl || p.videos || p.videoUid || p.videoHls) && zxPolitical(p.caption)) p.sensitive = true;
+  return p;
+};
+
+/* ---------- تأثير المناسبات الذي يختاره المالك للجميع ---------- */
+var EFFECTS = [['', 'تلقائي حسب التاريخ', 'Automatic (by date)'], ['none', 'إيقاف التأثيرات', 'Effects off'], ['christmas', '❄ الكريسماس', '❄ Christmas'], ['newyear', '✨ رأس السنة', '✨ New Year'], ['ramadan', '🌙 رمضان', '🌙 Ramadan'], ['eid', '🎉 العيد', '🎉 Eid'], ['easter', '🌸 عيد القيامة', '🌸 Easter'], ['hearts', '❤ قلوب', '❤ Hearts'], ['stars', '⭐ نجوم', '⭐ Stars'], ['balloons', '🎈 بالونات', '🎈 Balloons']];
+async function loadEffect(){
+  try {
+    var fb = await getFB(), found = null;
+    var s = await fb.getDocs(fb.query(fb.collection(fb.db, 'profiles'), fb.where('badgeType', '==', 'black')));
+    s.forEach(function(d){ var x = d.data(); if (x.siteEffectAt && (!found || x.siteEffectAt > found.siteEffectAt)) found = x; });
+    store('zxSiteEffect', found ? found.siteEffect || '' : ''); if (window.zxOccasion) zxOccasion();
+  } catch(e){ console.warn(e); }
+}
+setTimeout(loadEffect, 1500); document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadEffect(); });
+function pickEffect(){
+  if (currentBadgeType !== 'black') return;
+  var now = store('zxSiteEffect') || '';
+  var m = Z.modal('<b>' + tx('تأثير التطبيق للجميع', 'App effect for everyone') + '</b>' + EFFECTS.map(function(o){ return '<button type="button" data-v="' + o[0] + '"' + (o[0] === now ? ' class="main"' : '') + '>' + tx(o[1], o[2]) + '</button>'; }).join('') + '<button type="button" data-close>' + tx('إغلاق', 'Close') + '</button>');
+  m.querySelectorAll('[data-v]').forEach(function(b){ b.onclick = async function(){
+    m.remove(); var v = b.dataset.v;
+    try { await Z.save('profiles', currentUserKey, { siteEffect: v, siteEffectAt: new Date().toISOString() }); store('zxSiteEffect', v); store('effectsOff', ''); zxOccasion(); toast(tx('تم الحفظ', 'Saved')); }
+    catch(e){ alert(e.message); }
+  }; });
+}
+var effectRow = el('<button type="button" class="zx-row" hidden><i class="fas fa-wand-magic-sparkles"></i><span><b></b><small></small></span><em>›</em></button>');
+effectRow.onclick = pickEffect;
+function paintEffectRow(){
+  var set = document.querySelector('.zx-set'); if (!set) return;
+  if (!effectRow.isConnected) { var snow = set.querySelector('.fa-snowflake'); if (!snow) return; snow.closest('.zx-row').after(effectRow); }
+  effectRow.hidden = currentBadgeType !== 'black';
+  var b = effectRow.querySelector('b'), s = effectRow.querySelector('small'), a = tx('تأثير التطبيق للجميع', 'App effect for everyone'), c = tx('للمالك فقط', 'Owner only');
+  if (b.dataset.v !== a) { b.dataset.v = a; b.textContent = a; s.textContent = c; }
+}
+var _sw2 = window.switchTab;
+window.switchTab = function(id){ var r = _sw2.apply(this, arguments); if (id === 'settingsPage') paintEffectRow(); return r; };
+window.addEventListener('app-language', function(){ setTimeout(paintEffectRow, 80); });
+
+/* ---------- اللغات: العربية، الإنجليزية، الفرنسية، الألمانية، الإسبانية ---------- */
+var MORE = { fr: 'Français', de: 'Deutsch', es: 'Español' };
+var DATA = window.ZX_LANG || { en: [], fr: [], de: [], es: [] };
+var map = {}, prefixes = [];
+function norm2(s){ return String(s).replace(/\s+/g, ' ').trim(); }
+DATA.en.forEach(function(s, i){ var k = norm2(s); if (k && !(k in map)) { map[k] = i; if (/[:(@]$|^(Reply to|Replying to|Switching to)$/.test(k)) prefixes.push(k); } });
+prefixes.sort(function(a, b){ return b.length - a.length; });
+function cur(){ var l = zxLang(); return MORE[l] ? l : null; }
+function lookup(raw){
+  var l = cur(); if (!l) return null;
+  var key = norm2(raw); if (!key || !/[A-Za-z]/.test(key)) return null;
+  var out = null;
+  if (key in map) out = DATA[l][map[key]];
+  else {
+    var m = key.match(/^([^A-Za-z?]*)([\s\S]*?)(\s*(?:\([^A-Za-z]*\)|[^A-Za-z.?!:()'’]*))$/);
+    if (m && m[2] in map) out = m[1] + DATA[l][map[m[2]]] + m[3];
+    else if (m && m[2].replace(/[.!:]+$/, '') in map) { var bare = m[2].replace(/[.!:]+$/, ''); out = m[1] + DATA[l][map[bare]].replace(/[.!:]+$/, '') + m[2].slice(bare.length) + m[3]; }
+    else for (var i = 0; i < prefixes.length; i++) if (key.indexOf(prefixes[i]) === 0) { out = DATA[l][map[prefixes[i]]] + key.slice(prefixes[i].length); break; }
+  }
+  if (out === null || out === key) return null;
+  return String(raw).match(/^\s*/)[0] + out + String(raw).match(/\s*$/)[0];
+}
+var SKIP = 'script,style,textarea,.zx-nt,.zx-user,.zx-quote,.post-caption,.post-text-content,.post-caption-text,.post-header-name,.post-header-username,.search-user-name,.search-user-username,.comment-text,.comment-author,.message-bubble,.msg-text,.ci-name,.ci-last,#pvName,#pvBio,#pvUsername,#pubName,#pubBio,#pubUsername,#chatRoomName,#chatRoomUsername,#storyContent,.zx-cm > div > b';
+var memo = new Map();
+function apply(node, prop, get, set){
+  var v = get(); if (v == null) return;
+  var rec = memo.get(node); if (rec && rec[prop] && rec[prop][1] === v) return;
+  var out = lookup(v); if (out === null) return;
+  if (!rec) memo.set(node, rec = {});
+  rec[prop] = [v, out, set, get]; set(out);
+}
+function textNode(n){ var p = n.parentElement; if (!p || p.closest(SKIP)) return; apply(n, 't', function(){ return n.nodeValue; }, function(v){ n.nodeValue = v; }); }
+function attrs(n){ ['placeholder', 'title', 'aria-label'].forEach(function(a){ if (n.hasAttribute(a)) apply(n, a, function(){ return n.getAttribute(a); }, function(v){ n.setAttribute(a, v); }); }); }
+function walk(root){
+  if (root.nodeType === 3) return textNode(root);
+  if (root.nodeType !== 1) return;
+  attrs(root); root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(attrs);
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) textNode(n);
+}
+function restore(){ memo.forEach(function(rec){ Object.keys(rec).forEach(function(k){ var r = rec[k]; if (r[3]() === r[1]) r[2](r[0]); }); }); memo.clear(); }
+new MutationObserver(function(list){
+  if (!cur()) return;
+  list.forEach(function(m){ if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'characterData') textNode(m.target); else attrs(m.target); });
+}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
+setInterval(function(){ if (memo.size > 3000) memo.forEach(function(r, n){ if (!n.isConnected) memo.delete(n); }); }, 20000);
+['alert', 'confirm', 'prompt'].forEach(function(name){
+  var f = window[name];
+  window[name] = function(msg, d){ if (msg != null && cur()) msg = lookup(msg) || msg; return name === 'prompt' ? f(msg, d) : f(msg); };
+});
+function paintLangs(){
+  document.querySelectorAll('[data-zx-t]').forEach(function(n){ var s = n.getAttribute('data-zx-t').split('|')[en() ? 1 : 0]; if (n.textContent !== s && !(cur() && n.textContent === lookup(s))) n.textContent = s; });
+  var l = zxLang();
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-zx-lang]').forEach(function(b){ b.classList.toggle('active', b.dataset.zxLang === l); });
+  var a = $('langBtnAr'), e = $('langBtnEn'); if (a) a.classList.toggle('active', l === 'ar'); if (e) e.classList.toggle('active', l === 'en');
+  if (cur()) walk(document.body);
+}
+['ar', 'en'].forEach(function(l){ document.querySelectorAll('button[onclick="changeLanguage(\'' + l + '\')"]').forEach(function(b){ b.classList.add('zx-nt'); b.dataset.zxLang = l; }); });
+document.querySelectorAll('button[onclick="changeLanguage(\'en\')"]').forEach(function(b){
+  Object.keys(MORE).forEach(function(l){
+    var n = el('<button type="button" class="zx-nt" data-zx-lang="' + l + '">' + MORE[l] + '</button>'); n.onclick = function(){ changeLanguage(l); }; b.parentElement.appendChild(n);
+  });
+});
+var _change = window.changeLanguage;
+window.changeLanguage = function(l){
+  restore(); store('zxLang', l);
+  var r = _change.call(this, MORE[l] ? 'en' : l);
+  paintLangs(); setTimeout(paintLangs, 120); return r;
+};
+paintLangs(); setTimeout(paintLangs, 900);
 })();
 </script>
 </body>
